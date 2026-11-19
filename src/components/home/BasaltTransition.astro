@@ -143,7 +143,13 @@ const columns = GROUP_DELAYS.flatMap((d) => FACES.map((face) => ({ d, face })));
 <script>
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const columns = () => document.querySelector<HTMLElement>('[data-bs-columns]');
-  const ms = (el: HTMLElement, prop: string) => parseFloat(getComputedStyle(el).getPropertyValue(prop)) || 0;
+  // A CSS time custom property in milliseconds. Accepts "200ms" and "0.2s":
+  // the production CSS minifier rewrites 200ms as .2s, so both must work.
+  const ms = (el: HTMLElement, prop: string) => {
+    const value = getComputedStyle(el).getPropertyValue(prop).trim();
+    const n = parseFloat(value) || 0;
+    return value.endsWith('ms') ? n : value.endsWith('s') ? n * 1000 : n;
+  };
 
   let waitTimer = 0;
 
