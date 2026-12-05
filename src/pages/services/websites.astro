@@ -21,6 +21,7 @@ import ColumnSteps from '~/components/home/ColumnSteps.astro';
 import ClosingCta from '~/components/home/ClosingCta.astro';
 import FaqList from '~/components/home/FaqList.astro';
 import OfferRows from '~/components/home/OfferRows.astro';
+import StandardsTable from '~/components/home/StandardsTable.astro';
 import {
   bookingHref,
   reviewCallHref,
@@ -206,6 +207,147 @@ const reasons = [
     title: 'One person who sees the whole picture',
     description:
       'No translating your requirements between a designer, a developer, an SEO agency and an automation specialist. We handle the whole thing.',
+  },
+];
+
+// The production standard: what every website we launch must meet.
+// Only list what we actually do on every project.
+const standards = [
+  {
+    title: 'Speed',
+    items: [
+      {
+        name: '100/100 Lighthouse, guaranteed',
+        detail:
+          'Top marks for Performance, Accessibility, Best Practices and SEO. If a page we built scores lower at launch, we fix it at our cost.',
+        check: 'Lighthouse audits, mobile and desktop, every page template',
+        highlight: true,
+      },
+      {
+        name: 'Passes Core Web Vitals',
+        detail:
+          'Google’s real-user speed tests: the main content loads in under 2.5 seconds, taps respond instantly and nothing jumps around while loading.',
+        check: 'PageSpeed Insights and Search Console field data',
+      },
+      {
+        name: 'Fast on old, slow devices',
+        detail:
+          'Not just on our laptops. Your site stays quick on a five-year-old budget phone with a weak signal, which is how many of your customers browse.',
+        check: 'Throttled CPU and slow 4G profiles, real low-end Android',
+      },
+      {
+        name: 'Optimised images',
+        detail:
+          'Modern formats (AVIF and WebP), sized for each screen and loaded only when needed, so photos look sharp without slowing the page.',
+        check: 'Build-time image pipeline, network audit',
+      },
+    ],
+  },
+  {
+    title: 'Search & discovery',
+    items: [
+      {
+        name: 'SEO-optimised from the code up',
+        detail:
+          'Clean URLs, page titles and descriptions, a proper heading structure, canonical tags, an XML sitemap and robots.txt, all in place before launch.',
+        check: 'Lighthouse SEO, crawl of every page',
+        highlight: true,
+      },
+      {
+        name: 'Google Search Console & Bing Webmaster Tools',
+        detail:
+          'Set up, verified and your sitemap submitted, then monitored for crawl errors, indexing problems and search performance.',
+        check: 'Index coverage and error reports, reviewed monthly on maintenance plans',
+        highlight: true,
+      },
+      {
+        name: 'Structured data',
+        detail:
+          'Schema markup that tells search engines and AI assistants exactly who you are, what you offer and where, so they can show and recommend you.',
+        check: 'Google Rich Results Test, Schema.org validator',
+      },
+      {
+        name: 'Ready for AI search',
+        detail:
+          'Clear, well-structured content that tools like ChatGPT, Gemini and Perplexity can read, understand and cite.',
+        check: 'Machine-readable page audit',
+      },
+      {
+        name: 'Rankings kept when you move',
+        detail:
+          'Replacing an old site? Every old address redirects to its new page, so you keep the search traffic you’ve already earned.',
+        check: 'Old-to-new URL map, redirect test before go-live',
+      },
+    ],
+  },
+  {
+    title: 'Every device, every screen',
+    items: [
+      {
+        name: 'Mobile-first',
+        detail:
+          'Designed for the phone first, where most of your visitors are, then scaled up. Buttons are easy to tap and phone numbers are one tap to call.',
+        check: 'Real iPhone and Android devices',
+        highlight: true,
+      },
+      {
+        name: 'From 320px phones to 4K and 8K screens',
+        detail:
+          'Layouts that hold together on the smallest phone and the largest monitor: no stretched lines of text, no blurry images, no awkward gaps.',
+        check: 'Screen sizes from 320px up to 4K and 8K',
+        highlight: true,
+      },
+      {
+        name: 'Works in every modern browser',
+        detail: 'Chrome, Safari, Firefox and Edge, on Windows, Mac, iOS and Android.',
+        check: 'Cross-browser testing before launch',
+      },
+    ],
+  },
+  {
+    title: 'Accessible & secure',
+    items: [
+      {
+        name: 'Accessible to everyone (WCAG 2.2 AA)',
+        detail:
+          'Readable contrast, full keyboard navigation, screen-reader support and reduced motion for people who need it. Better for every visitor, and for search.',
+        check: 'Automated audits plus keyboard and screen-reader testing',
+      },
+      {
+        name: 'Secure by default',
+        detail:
+          'HTTPS everywhere, modern security headers and spam-protected forms. No pile of plugins waiting for the next security patch.',
+        check: 'Security header scan, SSL check',
+      },
+      {
+        name: 'Privacy-friendly and UK GDPR-ready',
+        detail:
+          'Cookie consent that follows the rules, a clear privacy policy, and analytics that respect your visitors.',
+        check: 'Cookie and tracking audit',
+      },
+    ],
+  },
+  {
+    title: 'Launch & beyond',
+    items: [
+      {
+        name: 'Enquiries you can measure',
+        detail:
+          'Analytics and conversion tracking on the things that matter: calls, form enquiries, bookings and sales.',
+        check: 'Test conversions recorded before launch',
+      },
+      {
+        name: 'Maintained and monitored',
+        detail:
+          'Uptime monitoring, backups, updates and regular checks on speed and search health, so the site stays as good as on launch day.',
+        check: 'Uptime alerts, monthly health check on maintenance plans',
+      },
+      {
+        name: 'You own it',
+        detail: 'Your domain, your content and your code. No lock-in, and everything handed over if you ever move on.',
+        check: 'Access and ownership handed over at launch',
+      },
+    ],
   },
 ];
 
@@ -421,12 +563,29 @@ const faqs = [
       </div>
     </section>
 
-    <!-- 07 FAQs -->
+    <!-- 07 The standard: the production checklist every site must pass -->
+    <section class="bs-section" id="standard" aria-labelledby="standard-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="standard-title"
+          index="07"
+          label="The standard"
+          title="What every website we launch must pass."
+          lede="Our checklist for a production-ready website. Nothing goes live until it meets every line. Use it to judge any website, including ours."
+          size="feature"
+        />
+        <div class="section-body">
+          <StandardsTable groups={standards} caption="The standards every website we launch must meet" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 FAQs -->
     <section class="bs-section bs-section--tight" id="faq" aria-labelledby="faq-title">
       <div class="bs-wrap">
         <SectionHead
           id="faq-title"
-          index="07"
+          index="08"
           label="Questions"
           title="The things people ask first."
           lede="Price, timing and what happens after launch. Anything else, just ask."
@@ -437,7 +596,7 @@ const faqs = [
       </div>
     </section>
 
-    <ClosingCta bookingHref={bookingHref} index="08" projectHref={projectHref} />
+    <ClosingCta bookingHref={bookingHref} index="09" projectHref={projectHref} />
   </div>
 
   <BasaltFooter slot="footer" links={footerLinks} services={serviceLinks} />
