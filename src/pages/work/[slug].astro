@@ -1,0 +1,284 @@
+---
+/**
+ * Case study: one page per project whose entry in src/data/projects has a
+ * written body. Projects without one stay on the work lists only, so there
+ * are no thin pages.
+ *
+ * Order: intro (kind, title, summary, facts) → one plate per deliverable →
+ * the written case study → closing CTA.
+ */
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '~/components/home/basalt.css';
+
+import BasaltHeader from '~/components/home/BasaltHeader.astro';
+import BasaltFooter from '~/components/home/BasaltFooter.astro';
+import ArticleBody from '~/components/home/ArticleBody.astro';
+import ClosingCta from '~/components/home/ClosingCta.astro';
+import { bookingHref, innerNavItems, footerLinks, headerCta } from '~/components/home/nav';
+import { getCanonical } from '~/utils/permalinks';
+import { caseStudyHref, getCaseStudies } from '~/utils/projects';
+import type { MetaData } from '~/types';
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+  const entries = await getCaseStudies();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry } = Astro.props as Props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const serviceNames = { website: 'Website', 'web-application': 'Web application' } as const;
+const lead = data.deliverables[0];
+
+const metadata: MetaData = {
+  title: `${data.title}: case study`,
+  description: data.description,
+  canonical: String(getCanonical(caseStudyHref(entry.id))),
+  openGraph: {
+    type: 'article',
+    // The image itself, as blog posts pass it: the layout optimises it for OG
+    images: [{ url: lead.image as unknown as string, width: lead.image.width, height: lead.image.height }],
+  },
+};
+---
+
+<Layout metadata={metadata}>
+  <BasaltHeader slot="header" items={innerNavItems} cta={headerCta} bookingHref={bookingHref} />
+
+  <div class="bs">
+    <article class="cs" aria-labelledby="cs-title">
+      <div class="bs-wrap">
+        <header class="cs__intro bs-grid">
+          <div class="cs__meta bs-mono">
+            <a class="cs__back" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
+            <p>
+              Case study · {data.kind}{data.ownership === 'own' && <> · Our product</>}
+            </p>
+          </div>
+
+          <h1 id="cs-title" class="cs__title bs-display">
+            {data.title}<span class="cs__stop">.</span>
+          </h1>
+          <p class="cs__lede bs-lede">{data.description}</p>
+
+          <dl class="cs__facts">
+            <div>
+              <dt class="bs-mono">Built for</dt>
+              <dd>{data.outcome}</dd>
+            </div>
+            <div>
+              <dt class="bs-mono">Scope</dt>
+              <dd class="cs__tags">{data.tags.join(' · ')}</dd>
+            </div>
+            <div>
+              <dt class="bs-mono">Delivered</dt>
+              <dd>
+                <ul class="cs__links">
+                  {
+                    data.deliverables.map((d) => (
+                      <li>
+                        <a class="bs-link" href={d.href} target="_blank" rel="noopener">
+                          {d.linkLabel} <span aria-hidden="true">↗</span>
+                          <span class="sr-only">(opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <div class:list={['cs__plates', { 'cs__plates--pair': data.deliverables.length > 1 }]}>
+          {
+            data.deliverables.map((d, i) => (
+              <figure class="cs__figure">
+                <a class="cs__media" href={d.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                  <Image
+                    src={d.image}
+                    alt={d.alt}
+                    widths={[640, 960, 1280, 1920]}
+                    sizes={
+                      data.deliverables.length > 1 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1320px) 1224px, 100vw'
+                    }
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                  />
+                </a>
+                <figcaption class="cs__caption bs-mono">
+                  <span>Fig. {String(i + 1).padStart(2, '0')}</span>
+                  <span>{serviceNames[d.service]}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        <div class="cs__body">
+          <ArticleBody>
+            <Content />
+          </ArticleBody>
+        </div>
+      </div>
+    </article>
+
+    <ClosingCta bookingHref={bookingHref} index="" />
+  </div>
+
+  <BasaltFooter slot="footer" links={footerLinks} />
+</Layout>
+
+<style>
+  .cs {
+    padding-top: clamp(28px, 4.5vw, 56px);
+    padding-bottom: clamp(72px, 10vw, 144px);
+  }
+
+  .cs__intro {
+    row-gap: 0;
+  }
+
+  .cs__intro > * {
+    grid-column: 1 / -1;
+  }
+
+  .cs__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+  }
+
+  .cs__back {
+    color: var(--bs-ink);
+    text-decoration: none;
+    transition: color var(--bs-dur-quick) var(--bs-ease);
+  }
+
+  .cs__back:hover {
+    color: var(--bs-signal);
+  }
+
+  .cs__title {
+    margin-top: clamp(36px, 5vw, 72px);
+    font-size: clamp(48px, 7vw, 108px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    font-stretch: 68%;
+  }
+
+  .cs__stop {
+    color: var(--bs-signal);
+  }
+
+  .cs__lede {
+    margin-top: clamp(20px, 2.5vw, 32px);
+    max-width: 36em;
+  }
+
+  .cs__facts {
+    margin-top: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--bs-rule);
+  }
+
+  .cs__facts > div {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--bs-rule);
+  }
+
+  .cs__facts dt {
+    padding-top: 2px;
+  }
+
+  .cs__facts dd {
+    color: var(--bs-ink);
+    font-size: 15px;
+  }
+
+  .cs__tags {
+    font-family: var(--bs-font-mono);
+    font-size: 13px !important;
+  }
+
+  .cs__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+
+  /* Same selector shape as ".cs__intro > *", so these outrank it once Astro
+     adds its scoping attributes */
+  @media (min-width: 1024px) {
+    .cs__intro > .cs__lede {
+      grid-column: 1 / span 6;
+    }
+
+    .cs__intro > .cs__facts {
+      grid-column: 8 / -1;
+      grid-row: 3;
+      margin-top: clamp(20px, 2.5vw, 32px);
+    }
+  }
+
+  /* Same mount as the work lists, so the plates read as one set */
+  .cs__plates {
+    display: grid;
+    gap: clamp(24px, 3vw, 40px);
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+
+  @media (min-width: 1024px) {
+    .cs__plates--pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .cs__media {
+    display: block;
+    overflow: hidden;
+    padding: clamp(12px, 2.4vw, 32px);
+    background: var(--bs-ground-surface);
+    border: 1px solid var(--bs-rule);
+  }
+
+  .cs__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .cs__plates--pair .cs__media img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .cs__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .cs__body {
+    margin-top: clamp(48px, 7vw, 96px);
+    padding-top: 20px;
+    border-top: 1px solid var(--bs-rule);
+  }
+</style>

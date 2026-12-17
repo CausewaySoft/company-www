@@ -23,3 +23,21 @@ deliverables:
     image: ../../assets/images/portfolio/example-site.png
     alt: Describe the screenshot
 ---
+
+<!--
+Anything written below the frontmatter becomes a case-study page at
+/work/<slug>, and the project cards link to it. Leave it empty for no page.
+A structure that works:
+
+## The brief
+What the business or product needed, and why.
+
+## What we built
+One short section per deliverable (the app, the website), and how they fit together.
+
+## Decisions worth noting
+Stack, architecture, AI or offline features: the choices that mattered and why.
+
+## Results
+Launch date, numbers, what users or the client can do now.
+-->
