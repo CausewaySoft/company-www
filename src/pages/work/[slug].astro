@@ -39,7 +39,7 @@ const { entry } = Astro.props as Props;
 const { data } = entry;
 const { Content } = await render(entry);
 
-const serviceNames = { website: 'Website', 'web-application': 'Web application' } as const;
+const serviceNames = { website: 'Website', 'web-application': 'Web application', 'mobile-app': 'Mobile app' } as const;
 const lead = data.deliverables[0];
 
 const metadata: MetaData = {
@@ -112,7 +112,9 @@ const metadata: MetaData = {
                     alt={d.alt}
                     widths={[640, 960, 1280, 1920]}
                     sizes={
-                      data.deliverables.length > 1 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1320px) 1224px, 100vw'
+                      data.deliverables.length > 1
+                        ? '(min-width: 1024px) 50vw, 100vw'
+                        : '(min-width: 1320px) 1224px, 100vw'
                     }
                     loading={i === 0 ? 'eager' : 'lazy'}
                   />

@@ -90,7 +90,7 @@ const projectCollection = defineCollection({
       deliverables: z
         .array(
           z.object({
-            service: z.enum(['website', 'web-application']),
+            service: z.enum(['website', 'web-application', 'mobile-app']),
             /** Link text, e.g. "Visit the site" or "Open the app" */
             linkLabel: z.string(),
             href: z.string().url(),
