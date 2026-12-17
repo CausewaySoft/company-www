@@ -70,11 +70,11 @@ const {
   }
 
   /* Mobile: a short column on the left that grows step by step */
-  /* The stone's top is half a hexagon (the column's crown seen from the side).
+  /* The stone's top is half a hexagon: a pointed peak (the column's crown, side on).
      The outer box paints the outline colour; ::before is the face, inset 1px. */
   .col__stone {
     --cap: 10px;
-    --hex: polygon(0 var(--cap), 25% 0, 75% 0, 100% var(--cap), 100% 100%, 0 100%);
+    --hex: polygon(0 var(--cap), 50% 0, 100% var(--cap), 100% 100%, 0 100%);
     position: relative;
     grid-row: 1 / span 2;
     width: 100%;
