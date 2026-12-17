@@ -70,27 +70,40 @@ const {
   }
 
   /* Mobile: a short column on the left that grows step by step */
+  /* The stone's top is half a hexagon (the column's crown seen from the side).
+     The outer box paints the outline colour; ::before is the face, inset 1px. */
   .col__stone {
+    --cap: 10px;
+    --hex: polygon(0 var(--cap), 25% 0, 75% 0, 100% var(--cap), 100% 100%, 0 100%);
+    position: relative;
     grid-row: 1 / span 2;
     width: 100%;
     height: calc(48px + var(--i) * 16px);
     align-self: start;
-    background: var(--bs-ground-surface);
-    border: 1px solid var(--bs-rule);
+    background: var(--bs-rule);
     padding: 8px;
     transform-origin: bottom;
-    clip-path: polygon(0 10px, 100% 0, 100% 100%, 0 100%);
+    clip-path: var(--hex);
+  }
+
+  .col__stone::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: var(--bs-ground-surface);
+    clip-path: var(--hex);
   }
 
   .col__stone .bs-mono {
+    position: relative;
     display: block;
     margin-top: 8px;
     color: var(--bs-ink);
   }
 
-  .col__stone--last {
+  .col__stone--last,
+  .col__stone--last::before {
     background: var(--bs-signal);
-    border-color: var(--bs-signal);
   }
 
   .col__stone--last .bs-mono {
@@ -124,7 +137,7 @@ const {
     .col__stone {
       height: calc(120px + var(--i) * 56px);
       padding: 16px;
-      clip-path: polygon(0 18px, 100% 0, 100% 100%, 0 100%);
+      --cap: 22px;
       margin-bottom: 24px;
     }
 
