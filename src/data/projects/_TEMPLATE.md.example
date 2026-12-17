@@ -1,0 +1,25 @@
+---
+# Copy to <slug>.md. A project can list several deliverables: each service
+# page shows the projects that include its service, with that deliverable's
+# screenshot, and every deliverable gets its own link.
+title: Product name
+kind: SaaS startup
+description: One or two sentences on what it is and who it's for.
+outcome: Who or what it was built for.
+tags: [Web app, Marketing website, SaaS]
+ownership: own        # client | own
+order: 3              # lower comes first
+featured: true        # show on the homepage
+draft: false
+deliverables:
+  - service: web-application
+    linkLabel: Open the app
+    href: https://app.example.com
+    image: ../../assets/images/portfolio/example-app.png
+    alt: Describe the screenshot
+  - service: website
+    linkLabel: Visit the site
+    href: https://example.com
+    image: ../../assets/images/portfolio/example-site.png
+    alt: Describe the screenshot
+---

@@ -24,7 +24,7 @@ import FaqList from '~/components/home/FaqList.astro';
 import OfferRows from '~/components/home/OfferRows.astro';
 import { bookingHref, innerNavItems, footerLinks, serviceLinks, headerCta } from '~/components/home/nav';
 
-import portfolioImg_BibleQuest from '~/assets/images/portfolio/biblequest-pwa-app.png';
+import { getProjects } from '~/utils/projects';
 
 const metadata = {
   title: 'Web applications & custom software',
@@ -109,19 +109,7 @@ const offers = [
   },
 ];
 
-const projects = [
-  {
-    title: 'BibleQuest',
-    kind: 'Progressive web app',
-    description:
-      'Offline-first progressive web app for exploring Scripture, memorising Bible verses and tracking learning progress.',
-    outcome: 'Full use with no internet connection.',
-    tags: ['PWA', 'Desktop', 'Mobile', 'Offline-first'],
-    href: 'https://biblequest.causewaysoft.com/',
-    linkLabel: 'Open the app',
-    image: { src: portfolioImg_BibleQuest, alt: 'Three iPhones showing the BibleQuest app' },
-  },
-];
+const projects = await getProjects({ service: 'web-application' });
 
 const principles = [
   {

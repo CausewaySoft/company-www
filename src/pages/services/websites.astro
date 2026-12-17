@@ -31,6 +31,7 @@ import {
   headerCta,
 } from '~/components/home/nav';
 
+import { getProjects } from '~/utils/projects';
 import portfolioImg_Renovations from '~/assets/images/portfolio/causewayrenovations-website-laptop-iphone.png';
 
 export const metadata = {
@@ -117,21 +118,7 @@ const offers = [
   },
 ];
 
-const projects = [
-  {
-    title: 'Causeway Renovations',
-    kind: 'Business website',
-    description: 'A modern website for a house renovation company, with AI-powered business interactions.',
-    outcome: 'AI agents as well as human visitors.',
-    tags: ['Business website', 'Lead generation', 'AI-agentic'],
-    href: 'https://causewayrenovations.co.uk',
-    linkLabel: 'Visit the site',
-    image: {
-      src: portfolioImg_Renovations,
-      alt: 'The Causeway Renovations website on an iPhone and a MacBook',
-    },
-  },
-];
+const projects = await getProjects({ service: 'website' });
 
 // The three kinds of website (sections with anchors, see the restructure plan).
 // Business websites absorbs the old "Who it's for" audiences.

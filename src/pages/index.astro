@@ -20,8 +20,7 @@ import Founder from '~/components/home/Founder.astro';
 import ClosingCta from '~/components/home/ClosingCta.astro';
 import { serviceLinks, headerCta, contactNavItem } from '~/components/home/nav';
 
-import portfolioImg_BibleQuest from '~/assets/images/portfolio/biblequest-pwa-app.png';
-import portfolioImg_Renovations from '~/assets/images/portfolio/causewayrenovations-website-laptop-iphone.png';
+import { getProjects } from '~/utils/projects';
 
 const metadata = {
   title: 'CausewaySoft: websites & web applications in Belfast',
@@ -64,33 +63,8 @@ const footerLinks = [
   { text: 'Terms', href: '/terms' },
 ];
 
-// Client work first: the most relevant proof for most buyers
-const projects = [
-  {
-    title: 'Causeway Renovations',
-    kind: 'Business website',
-    description: 'A modern website for a house renovation company, with AI-powered business interactions.',
-    outcome: 'AI agents as well as human visitors.',
-    tags: ['Business website', 'Lead generation', 'AI-agentic'],
-    href: 'https://causewayrenovations.co.uk',
-    linkLabel: 'Visit the site',
-    image: {
-      src: portfolioImg_Renovations,
-      alt: 'The Causeway Renovations website on an iPhone and a MacBook',
-    },
-  },
-  {
-    title: 'BibleQuest',
-    kind: 'Progressive web app',
-    description:
-      'Offline-first progressive web app for exploring Scripture, memorising Bible verses and tracking learning progress.',
-    outcome: 'Full use with no internet connection.',
-    tags: ['PWA', 'Desktop', 'Mobile', 'Offline-first'],
-    href: 'https://biblequest.causewaysoft.com/',
-    linkLabel: 'Open the app',
-    image: { src: portfolioImg_BibleQuest, alt: 'Three iPhones showing the BibleQuest app' },
-  },
-];
+// Featured projects, in each entry's order (src/data/projects)
+const projects = await getProjects({ featured: true });
 
 const steps = [
   {
@@ -138,7 +112,7 @@ const founder = {
     <HomeHero services={services.map(({ title, href }) => ({ title, href }))} />
     <ServiceIndex services={services} />
     <WorkIndex projects={projects} headSize="feature" figStart={2} leadFullBleed />
-    <Founder {...founder} fig="04" />
+    <Founder {...founder} fig={String(2 + projects.length).padStart(2, '0')} />
     <ColumnSteps steps={steps} tight />
     <ClosingCta bookingHref={bookingHref} />
   </div>
