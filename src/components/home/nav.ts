@@ -12,7 +12,7 @@ export const linkedInHref = 'https://www.linkedin.com/company/causewaysoft';
 export const serviceLinks = [
   { text: 'Websites', href: '/services/websites' },
   { text: 'Website migration', href: '/services/website-migration' },
-  { text: 'Web applications & custom software', href: '/services/web-applications' },
+  { text: 'Web applications', href: '/services/web-applications' },
   { text: 'All services', href: '/services' },
 ];
 

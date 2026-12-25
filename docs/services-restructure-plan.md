@@ -26,7 +26,7 @@ CausewaySoft
 │   │   ├── E-commerce
 │   │   └── AI-enhanced websites
 │   │
-│   └── Web Applications & Custom Software
+│   └── Web Applications
 │       ├── Business applications
 │       ├── SaaS & MVP development
 │       ├── Progressive Web Apps
@@ -54,33 +54,33 @@ service.
 
 ## URLs and anchors
 
-| Item                               | URL                                                        |
-| ---------------------------------- | ---------------------------------------------------------- |
-| Services (router)                  | `/services`                                                |
-| Websites                           | `/services/websites`                                       |
-| ↳ Business websites                | `/services/websites#business-websites`                     |
-| ↳ E-commerce                       | `/services/websites#ecommerce`                             |
-| ↳ AI-enhanced websites             | `/services/websites#ai`                                    |
-| ↳ Website migration (own page)     | `/services/website-migration`                              |
-| Web Applications & Custom Software | `/services/web-applications`                               |
-| ↳ Business applications            | `/services/web-applications#business-applications`         |
-| ↳ SaaS & MVP development           | `/services/web-applications#saas-mvp`                      |
-| ↳ Progressive Web Apps             | `/services/web-applications#pwa`                           |
-| ↳ AI-powered features              | `/services/web-applications#ai`                            |
-| ↳ Business automation              | `/services/web-applications#automation`                    |
-| Work                               | `/#work` for now (own page once there are 4+ case studies) |
-| About                              | `/#about` for now (own page later if needed)               |
-| Guides                             | `/guides` (index) and `/guides/<slug>`: later, see backlog |
-| Contact                            | `/contact` (and `/contact?type=project`)                   |
+| Item                           | URL                                                        |
+| ------------------------------ | ---------------------------------------------------------- |
+| Services (router)              | `/services`                                                |
+| Websites                       | `/services/websites`                                       |
+| ↳ Business websites            | `/services/websites#business-websites`                     |
+| ↳ E-commerce                   | `/services/websites#ecommerce`                             |
+| ↳ AI-enhanced websites         | `/services/websites#ai`                                    |
+| ↳ Website migration (own page) | `/services/website-migration`                              |
+| Web Applications               | `/services/web-applications`                               |
+| ↳ Business applications        | `/services/web-applications#business-applications`         |
+| ↳ SaaS & MVP development       | `/services/web-applications#saas-mvp`                      |
+| ↳ Progressive Web Apps         | `/services/web-applications#pwa`                           |
+| ↳ AI-powered features          | `/services/web-applications#ai`                            |
+| ↳ Business automation          | `/services/web-applications#automation`                    |
+| Work                           | `/#work` for now (own page once there are 4+ case studies) |
+| About                          | `/#about` for now (own page later if needed)               |
+| Guides                         | `/guides` (index) and `/guides/<slug>`: later, see backlog |
+| Contact                        | `/contact` (and `/contact?type=project`)                   |
 
 Keeping `/services/web-applications` as the URL is recommended: it's
-established, and the page title can still say "Web Applications & Custom
-Software".
+established and matches the service name. (Dec 2026: the service was renamed from
+"Web Applications & Custom Software" to "Web Applications".)
 
 ## Decisions
 
 1. **Two services:** Websites (proof: Causeway Renovations) and Web
-   Applications & Custom Software (proof: BibleQuest). PWAs merge into the
+   Applications (proof: BibleQuest). PWAs merge into the
    second.
 2. **Retire** Hybrid Mobile Apps, Chrome Extensions, AI-Powered Solutions (as a
    standalone page) and the old Websites page. Projects of those kinds can still
@@ -171,7 +171,7 @@ The page already has a Basalt redesign. Changes:
 
 - Two large options, each listing its sections as anchor links:
   - **Websites:** business websites, e-commerce, AI-enhanced websites.
-  - **Web Applications & Custom Software:** business applications, SaaS &
+  - **Web Applications:** business applications, SaaS &
     MVPs, PWAs, AI-powered features, business automation.
 - "Not sure which? Start a project" → wizard (step 1 has "Not sure yet"). Add
   a link to the "Web Apps vs Websites" guide once it exists.
@@ -185,8 +185,8 @@ plan (index page, the four guides, the setup question) lives in
 
 ### 5. Navigation
 
-**Header (Basalt pages), now:** Services ▾ (Websites, Web Applications & Custom
-Software, All services) · Work · About · **Contact** (CTA), numbered 01
+**Header (Basalt pages), now:** Services ▾ (Websites, Web
+Applications, All services) · Work · About · **Contact** (CTA), numbered 01
 Services, 02 Work, 03 About.
 
 - "Process" leaves the nav (it's still a section on the home page), so the nav
@@ -298,7 +298,7 @@ for p in /services/progressive-web-apps /services/ai-agents-solutions /services/
 
 ## Phases
 
-1. **Web Applications & Custom Software page:** Basalt rebuild with the two
+1. **Web Applications page:** Basalt rebuild with the two
    routes and five sections.
 2. **Websites page:** add the three named sections, keeping the length in
    check.

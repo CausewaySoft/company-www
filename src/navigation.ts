@@ -11,7 +11,7 @@ export const headerData = {
           href: '/services/websites',
         },
         {
-          text: 'Web Applications & Custom Software',
+          text: 'Web Applications',
           href: '/services/web-applications',
         },
         {
@@ -46,7 +46,7 @@ export const footerData = {
           href: '/services/websites',
         },
         {
-          text: 'Web Applications & Custom Software',
+          text: 'Web Applications',
           href: '/services/web-applications',
         },
       ],

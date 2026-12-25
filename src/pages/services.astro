@@ -19,9 +19,9 @@ import ClosingCta from '~/components/home/ClosingCta.astro';
 import { bookingHref, innerNavItems, footerLinks, headerCta } from '~/components/home/nav';
 
 const metadata = {
-  title: 'Services: websites, web applications & custom software',
+  title: 'Services: websites & web applications',
   description:
-    'Two services from an independent studio in Belfast: websites that win you business, and web applications and custom software that build a product or improve how your business operates.',
+    'Two services from an independent studio in Belfast: websites that win you business, and web applications that build a product or improve how your business operates.',
 };
 
 const services = [
@@ -41,7 +41,7 @@ const services = [
   },
   {
     index: '02',
-    title: 'Web applications & custom software',
+    title: 'Web applications',
     promise: 'Build a digital product. Improve how your business operates.',
     description:
       'Custom software that runs in the browser, from a founder’s first MVP to the portals, tools and automation an established business runs on.',
@@ -80,7 +80,7 @@ const footerServices = [
           <span class="sintro__line">One engineer<span class="sintro__stop">.</span></span>
         </h1>
         <p class="sintro__lede bs-lede">
-          Websites for businesses that want more enquiries. Custom software for founders building a product and teams
+          Websites for businesses that want more enquiries. Web applications for founders building a product and teams
           still running on spreadsheets. AI and automation in both, where they genuinely help.
         </p>
       </div>
@@ -114,7 +114,7 @@ const footerServices = [
                     ))}
                   </ul>
                   <a class="bs-link svc2__cta" href={s.href}>
-                    Explore {s.title.split(' &')[0].toLowerCase()} <span aria-hidden="true">→</span>
+                    Explore {s.title.toLowerCase()} <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </li>
