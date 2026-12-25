@@ -48,7 +48,9 @@ CausewaySoft
 
 **The items under each service are sections on that service's page, not
 separate URLs.** Each section gets an anchor, so the nav, guides and redirects
-can link straight to it.
+can link straight to it. One exception (Dec 2026): website migration has its own
+page under Websites, because people search for it by platform. It isn't a third
+service.
 
 ## URLs and anchors
 
@@ -59,6 +61,7 @@ can link straight to it.
 | ↳ Business websites                | `/services/websites#business-websites`                     |
 | ↳ E-commerce                       | `/services/websites#ecommerce`                             |
 | ↳ AI-enhanced websites             | `/services/websites#ai`                                    |
+| ↳ Website migration (own page)     | `/services/website-migration`                              |
 | Web Applications & Custom Software | `/services/web-applications`                               |
 | ↳ Business applications            | `/services/web-applications#business-applications`         |
 | ↳ SaaS & MVP development           | `/services/web-applications#saas-mvp`                      |
