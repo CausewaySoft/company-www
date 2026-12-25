@@ -1,0 +1,526 @@
+---
+/**
+ * Trades offer page: a fixed-price website for renovation and trade firms.
+ * First of the per-niche offers (/websites-for-…). Reuses the Basalt sections.
+ *
+ * DRAFT: hidden from search engines until the offer is signed off. To launch,
+ * remove `robots` from the metadata and link the page from the nav.
+ */
+import Layout from '~/layouts/PageLayout.astro';
+
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '~/components/home/basalt.css';
+
+import BasaltHeader from '~/components/home/BasaltHeader.astro';
+import BasaltFooter from '~/components/home/BasaltFooter.astro';
+import SectionHead from '~/components/home/SectionHead.astro';
+import WorkIndex from '~/components/home/WorkIndex.astro';
+import ColumnSteps from '~/components/home/ColumnSteps.astro';
+import ClosingCta from '~/components/home/ClosingCta.astro';
+import FaqList from '~/components/home/FaqList.astro';
+import { bookingHref, innerNavItems, footerLinks, serviceLinks, headerCta } from '~/components/home/nav';
+
+import { getProjects } from '~/utils/projects';
+
+// The offer: change prices here only
+const setupPrice = 499;
+const monthlyPrice = 39;
+
+// Swap for the Stripe Payment Link once checkout exists
+const orderHref = '/contact';
+const customHref = '/contact?type=project&service=website';
+
+const metadata = {
+  title: `Websites for trades: £${setupPrice}, ready in one working day`,
+  description: `A five-page website for builders, renovators and trades, with a quote form. £${setupPrice} to set up, then £${monthlyPrice} a month for hosting, care and small changes.`,
+  robots: { index: false, follow: false },
+};
+
+const included = [
+  {
+    title: 'Five pages',
+    description: 'Home, services, about, areas you cover and contact. Built for phones first.',
+  },
+  {
+    title: 'Your brand',
+    description: 'A proven layout set in your logo, your colours and a font that suits them.',
+  },
+  {
+    title: 'Words written for you',
+    description: 'We write the first draft from your answers to a short form. You correct it, not start it.',
+  },
+  {
+    title: 'A quote form that asks the right things',
+    description: 'Type of job, rough budget, location and the best way to reach them, sent straight to your inbox.',
+  },
+  {
+    title: 'Tap to call',
+    description: 'Your number at the top of every page, one tap away on a phone.',
+  },
+  {
+    title: 'Ready for Google',
+    description: 'Page titles, descriptions, structured data and a sitemap, submitted to Google Search Console.',
+  },
+];
+
+const monthly = [
+  'Hosting and security certificate',
+  'Uptime monitoring and backups',
+  'Up to 30 minutes of changes each month',
+  'Support from the engineer who built it',
+];
+
+const materials = [
+  { title: 'Your logo', description: 'Any file you have. No logo? We set your name in type.' },
+  { title: 'Five to fifteen job photos', description: 'Phone photos are fine. Real jobs beat stock pictures.' },
+  { title: 'Your services and areas', description: 'What you do, what you don’t, and the towns you cover.' },
+  { title: 'Contact details', description: 'Phone, email, opening hours and social links.' },
+  { title: 'Proof', description: 'Reviews, accreditations, insurance and years in the trade.' },
+  { title: 'Your domain', description: 'Access to the one you have, or the name you’d like to register.' },
+];
+
+const steps = [
+  { title: 'Order', description: 'Tell us about your business. We confirm it’s a good fit before you pay.' },
+  { title: 'Send', description: 'Fill in one short form and upload your logo and photos.' },
+  {
+    title: 'Review',
+    description:
+      'One working day after we have everything, your site is ready to look at. One round of changes is included.',
+  },
+  { title: 'Go live', description: 'You approve it, we connect your domain and test the quote form.' },
+];
+
+const limits = [
+  { need: 'Pages', standard: 'Up to five', custom: 'As many as you need' },
+  { need: 'Design', standard: 'Our layout, your brand', custom: 'Designed from scratch' },
+  { need: 'Text', standard: 'Drafted from your form', custom: 'Interviews and full copywriting' },
+  { need: 'Enquiries', standard: 'Quote form to your inbox', custom: 'Price calculators, booking, deposits' },
+  { need: 'Changes before launch', standard: 'One round', custom: 'Agreed in the quote' },
+  { need: 'Price', standard: `£${setupPrice}, then £${monthlyPrice} a month`, custom: 'From £2,000' },
+];
+
+const projects = (await getProjects({ service: 'website' })).filter((p) => p.title === 'Causeway Renovations');
+
+const faqs = [
+  {
+    q: 'What will it cost in the first year?',
+    a: `£${setupPrice} to set up plus £${monthlyPrice} a month: £${setupPrice + monthlyPrice * 12} over the first twelve months. Your domain name is separate, and you pay the registrar for it directly.`,
+  },
+  {
+    q: 'What does the monthly fee pay for?',
+    a: 'Hosting, monitoring, backups, support and up to 30 minutes of changes each month: a new photo, a new service, a different phone number. Send us a message and we do it.',
+  },
+  {
+    q: 'Is it really ready in one working day?',
+    a: 'Yes, counted from when we have everything on the list: your answers, logo, photos and domain access. It goes live once you approve it. Connecting a domain can take a few hours more, which is outside our control.',
+  },
+  {
+    q: 'Is it a template?',
+    a: 'Yes, and that’s why it costs less. The layout is one we’ve built and tested; the brand, words and photos are yours. If you want something designed from scratch, we do that too, from £2,000.',
+  },
+  {
+    q: 'Am I tied in?',
+    a: 'No. Cancel the monthly plan whenever you like. Your domain is in your name, and we hand over your website files so you can host them elsewhere.',
+  },
+  {
+    q: 'Will I be first on Google?',
+    a: 'Nobody can promise that. We give your site a solid technical start and clear pages for the work you do and the places you cover.',
+  },
+];
+
+// Plain facts for search engines and AI assistants
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Website for trades',
+  serviceType: 'Website design and hosting',
+  description: metadata.description,
+  provider: { '@type': 'Organization', name: 'CausewaySoft', url: 'https://causewaysoft.com' },
+  areaServed: 'GB',
+  audience: { '@type': 'BusinessAudience', audienceType: 'Builders, renovation companies and trades' },
+  offers: {
+    '@type': 'Offer',
+    priceSpecification: [
+      { '@type': 'UnitPriceSpecification', name: 'Setup', price: setupPrice, priceCurrency: 'GBP' },
+      {
+        '@type': 'UnitPriceSpecification',
+        name: 'Monthly plan',
+        price: monthlyPrice,
+        priceCurrency: 'GBP',
+        unitCode: 'MON',
+      },
+    ],
+  },
+};
+---
+
+<Layout metadata={metadata}>
+  <BasaltHeader slot="header" items={innerNavItems} cta={headerCta} bookingHref={bookingHref} />
+
+  <div class="bs">
+    <!-- Hero: the promise on the left, the whole deal on the right -->
+    <section class="thero" aria-labelledby="trades-title">
+      <div class="bs-wrap">
+        <div class="thero__meta bs-mono">
+          <p>Websites · Builders, renovators & trades</p>
+          <p>Belfast, Northern Ireland</p>
+        </div>
+        <div class="thero__grid bs-grid">
+          <div class="thero__text">
+            <h1 id="trades-title" class="thero__title bs-display">
+              More quote requests. Less chasing<span class="thero__stop">.</span>
+            </h1>
+            <p class="thero__lede bs-lede">
+              A website that shows your work and gets people to ask for a quote. Send us your logo and photos, and it’s
+              ready to review in one working day.
+            </p>
+          </div>
+          <div class="deal">
+            <p class="deal__price bs-display">£{setupPrice}</p>
+            <p class="deal__then">to set up, then <strong>£{monthlyPrice} a month</strong></p>
+            <ul class="deal__list">
+              <li>Five pages in your brand</li>
+              <li>Words drafted for you</li>
+              <li>Quote form and tap to call</li>
+              <li>Hosting and small changes</li>
+              <li>No contract</li>
+            </ul>
+            <a class="bs-btn deal__cta" href={orderHref}
+              >Start my website <span class="bs-arrow" aria-hidden="true">→</span></a
+            >
+            <p class="deal__note">We confirm it’s a good fit before you pay.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Package -->
+    <section class="bs-section bs-section--tight" id="package" aria-labelledby="package-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="package-title"
+          index="01"
+          label="What you get"
+          title="Everything a trade website needs. Nothing it doesn’t."
+          lede="One package, one price, the same for every trade."
+          size="feature"
+        />
+        <ul class="cells section-body">
+          {
+            included.map((item) => (
+              <li class="cell">
+                <h3 class="cell__title bs-display">{item.title}</h3>
+                <p class="cell__desc">{item.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="monthly bs-grid">
+          <h3 class="monthly__title bs-display">What the £{monthlyPrice} a month covers</h3>
+          <ul class="monthly__list">
+            {monthly.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Proof -->
+    <WorkIndex
+      projects={projects}
+      index="02"
+      label="Proof"
+      title="A renovation company already runs on this approach."
+      lede="Clear service pages, areas covered and a two-minute quote form. This one is a larger, custom build; the package brings the same essentials to five pages."
+    />
+
+    <!-- 03 Materials -->
+    <section class="bs-section bs-section--tight" id="what-you-send" aria-labelledby="send-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="send-title"
+          index="03"
+          label="What you send us"
+          title="Six things, most of them already on your phone."
+          lede="The clock starts when we have them all."
+        />
+        <ul class="cells section-body">
+          {
+            materials.map((item) => (
+              <li class="cell">
+                <h3 class="cell__title bs-display">{item.title}</h3>
+                <p class="cell__desc">{item.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 Process -->
+    <ColumnSteps
+      steps={steps}
+      index="04"
+      label="How it works"
+      title="Four steps to a live website."
+      lede="You deal with the engineer who builds it, from the first message to launch."
+      tight
+    />
+
+    <!-- 05 Limits -->
+    <section class="bs-section bs-section--tight" id="custom" aria-labelledby="custom-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="custom-title"
+          index="05"
+          label="Package or custom"
+          title="Need more than the package?"
+          lede="The price stays low because the package has limits. Beyond them, we quote for exactly what you need."
+        />
+        <div class="limits section-body">
+          <table>
+            <caption class="sr-only">The fixed-price package compared with a custom website</caption>
+            <thead>
+              <tr class="bs-mono">
+                <td></td>
+                <th scope="col">Package</th>
+                <th scope="col">Custom</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                limits.map((l) => (
+                  <tr>
+                    <th scope="row">{l.need}</th>
+                    <td>{l.standard}</td>
+                    <td>{l.custom}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="limits__cta">
+          <a class="bs-link" href={customHref}>Ask for a custom quote <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 FAQs -->
+    <section class="bs-section bs-section--tight" id="faq" aria-labelledby="faq-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="faq-title"
+          index="06"
+          label="Questions"
+          title="Before you order."
+          lede="Cost, timing and what happens if you leave."
+        />
+        <div class="section-body">
+          <FaqList items={faqs} />
+        </div>
+      </div>
+    </section>
+
+    <ClosingCta bookingHref={bookingHref} index="07" projectHref={orderHref} />
+  </div>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <BasaltFooter slot="footer" links={footerLinks} services={serviceLinks} />
+</Layout>
+
+<style>
+  .section-body {
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  /* Hero */
+  .thero {
+    padding-top: clamp(28px, 4.5vw, 56px);
+    padding-bottom: clamp(56px, 8vw, 112px);
+  }
+
+  .thero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+  }
+
+  .thero__grid {
+    margin-top: clamp(36px, 5vw, 72px);
+    row-gap: 40px;
+    align-items: end;
+  }
+
+  .thero__text,
+  .deal {
+    grid-column: 1 / -1;
+  }
+
+  .thero__title {
+    font-size: clamp(52px, 7.4vw, 112px);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    font-stretch: 68%;
+  }
+
+  .thero__stop {
+    color: var(--bs-signal);
+  }
+
+  .thero__lede {
+    margin-top: clamp(24px, 3vw, 36px);
+  }
+
+  /* The offer, complete and above the fold */
+  .deal {
+    padding: clamp(24px, 2.4vw, 32px);
+    background: var(--bs-ground-surface);
+    border-top: 3px solid var(--bs-signal);
+  }
+
+  .deal__price {
+    font-size: clamp(72px, 7vw, 104px);
+    font-weight: 800;
+  }
+
+  .deal__then {
+    margin-top: 8px;
+    font-size: 18px;
+  }
+
+  .deal__then strong {
+    color: var(--bs-ink);
+  }
+
+  .deal__list {
+    margin-top: 24px;
+  }
+
+  .deal__list li {
+    padding-block: 10px;
+    border-top: 1px solid var(--bs-rule);
+    font-size: 16px;
+  }
+
+  .deal__cta {
+    width: 100%;
+    margin-top: 12px;
+    justify-content: center;
+  }
+
+  .deal__note {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* Ruled cells: package contents and materials */
+  .cells {
+    display: grid;
+    border-bottom: 1px solid var(--bs-rule);
+  }
+
+  .cell {
+    padding-block: 22px 26px;
+    border-top: 1px solid var(--bs-rule);
+  }
+
+  .cell__title {
+    font-size: clamp(26px, 2.2vw, 32px);
+    line-height: 1.02;
+  }
+
+  .cell__desc {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 34em;
+  }
+
+  .monthly {
+    margin-top: clamp(40px, 5vw, 72px);
+    row-gap: 20px;
+  }
+
+  .monthly__title,
+  .monthly__list {
+    grid-column: 1 / -1;
+  }
+
+  .monthly__title {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1;
+  }
+
+  .monthly__list li {
+    padding-block: 12px;
+    border-top: 1px solid var(--bs-rule);
+    font-size: 17px;
+  }
+
+  /* Package or custom */
+  .limits table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .limits th,
+  .limits td {
+    padding: 16px 12px 16px 0;
+    border-bottom: 1px solid var(--bs-rule);
+    text-align: left;
+    vertical-align: top;
+    font-size: clamp(14px, 1.3vw, 17px);
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+
+  .limits thead th {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .limits tbody th {
+    font-weight: 600;
+    color: var(--bs-ink);
+  }
+
+  .limits__cta {
+    margin-top: 28px;
+  }
+
+  @media (min-width: 640px) {
+    .cells {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(16px, 2vw, 32px);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .thero__text {
+      grid-column: 1 / span 7;
+    }
+
+    .deal {
+      grid-column: 9 / -1;
+    }
+
+    .cells {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .monthly__title {
+      grid-column: 1 / span 7;
+    }
+
+    .monthly__list {
+      grid-column: 9 / -1;
+    }
+  }
+</style>
