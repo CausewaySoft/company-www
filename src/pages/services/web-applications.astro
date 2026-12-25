@@ -167,7 +167,7 @@ const faqs = [
   },
   {
     q: 'Do I need a native app from the app stores?',
-    a: 'Often not. A progressive web app installs on phones, works offline and can send notifications, with one codebase for every device and no app store fees. If you genuinely need native features, we’ll tell you.',
+    a: 'Often not. A progressive web app installs on phones, works offline and can send notifications, with one codebase for every device and no app store fees. If you genuinely need a native app, we’ll tell you, and we build those too.',
   },
   {
     q: 'Can you connect it to the tools we already use?',
@@ -315,6 +315,9 @@ const faqs = [
         <div class="section-body">
           <FaqList items={faqs} />
         </div>
+        <a class="bs-link faq-link" href="/services/mobile-apps">
+          Need an app in the stores? See mobile apps <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
@@ -440,6 +443,11 @@ const faqs = [
     margin-top: auto;
     padding-top: 12px;
     align-self: flex-start;
+  }
+
+  .faq-link {
+    display: inline-block;
+    margin-top: 32px;
   }
 
   /* Principles */

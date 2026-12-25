@@ -23,13 +23,13 @@ import { serviceLinks, headerCta, contactNavItem } from '~/components/home/nav';
 import { getProjects } from '~/utils/projects';
 
 const metadata = {
-  title: 'CausewaySoft: websites & web applications in Belfast',
+  title: 'CausewaySoft: websites, web & mobile apps in Belfast',
   description:
-    'An independent software studio in Belfast. Fast, persuasive websites and custom web applications, designed and built by the engineer you talk to.',
+    'An independent software studio in Belfast. Fast, persuasive websites, custom web applications and mobile apps, designed and built by the engineer you talk to.',
   ignoreTitleTemplate: true,
 };
 
-// The two services (see docs/services-restructure-plan.md)
+// The three services (see docs/services-restructure-plan.md)
 const services = [
   {
     title: 'Websites',
@@ -44,6 +44,13 @@ const services = [
       'Build a digital product, or improve how your business operates with software built around the way it actually works.',
     href: '/services/web-applications',
     sections: ['Business applications', 'SaaS & MVPs', 'PWAs', 'AI features', 'Automation'],
+  },
+  {
+    title: 'Mobile apps',
+    description:
+      'Put your product on people’s phones with an iOS and Android app that’s quick to open and works without a signal.',
+    href: '/services/mobile-apps',
+    sections: ['iOS & Android', 'Offline-first', 'Widgets & device features', 'App store launch'],
   },
 ];
 
@@ -95,7 +102,7 @@ const founder = {
   quote:
     'I started CausewaySoft to do the work I enjoy most: designing and building useful software with the people it’s for, from first idea to launch.',
   body: [
-    'I help businesses turn ideas into reliable websites, web applications and digital products. You work directly with the engineer designing and building yours, with no account managers in between.',
+    'I help businesses turn ideas into reliable websites, web applications, mobile apps and digital products. You work directly with the engineer designing and building yours, with no account managers in between.',
   ],
   facts: [
     { label: 'Education', value: 'MEng Computer Science, Queen’s University Belfast' },

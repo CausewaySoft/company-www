@@ -206,7 +206,7 @@ redirect to its replacement:
 | ------------------------------------ | -------------------------------- |
 | `/services/progressive-web-apps`     | `/services/web-applications#pwa` |
 | `/services/ai-agents-solutions`      | `/services/web-applications#ai`  |
-| `/services/hybrid-apps`              | `/services`                      |
+| `/services/hybrid-apps`              | `/services/mobile-apps`          |
 | `/services/chrome-extensions`        | `/services`                      |
 | `/services/websites-old`             | `/services/websites`             |
 | `/solutions` and everything under it | `/services`                      |

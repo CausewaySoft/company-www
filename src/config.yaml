@@ -11,7 +11,7 @@ metadata:
   title:
     default: CausewaySoft
     template: '%s — CausewaySoft'
-  description: 'An independent software studio in Belfast. Fast, persuasive websites and custom web applications, designed and built by the engineer you talk to.'
+  description: 'An independent software studio in Belfast. Fast, persuasive websites, custom web applications and mobile apps, designed and built by the engineer you talk to.'
   robots:
     index: true
     follow: true

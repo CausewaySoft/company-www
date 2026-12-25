@@ -26,12 +26,18 @@ CausewaySoft
 │   │   ├── E-commerce
 │   │   └── AI-enhanced websites
 │   │
-│   └── Web Applications
-│       ├── Business applications
-│       ├── SaaS & MVP development
-│       ├── Progressive Web Apps
-│       ├── AI-powered features
-│       └── Business automation
+│   ├── Web Applications
+│   │   ├── Business applications
+│   │   ├── SaaS & MVP development
+│   │   ├── Progressive Web Apps
+│   │   ├── AI-powered features
+│   │   └── Business automation
+│   │
+│   └── Mobile Apps
+│       ├── iOS & Android apps
+│       ├── Offline-first & sync
+│       ├── Widgets & device features
+│       └── App store launch
 │
 ├── Work
 │
@@ -49,8 +55,8 @@ CausewaySoft
 **The items under each service are sections on that service's page, not
 separate URLs.** Each section gets an anchor, so the nav, guides and redirects
 can link straight to it. One exception (Dec 2026): website migration has its own
-page under Websites, because people search for it by platform. It isn't a third
-service.
+page under Websites, because people search for it by platform. It isn't a
+service of its own.
 
 ## URLs and anchors
 
@@ -68,6 +74,11 @@ service.
 | ↳ Progressive Web Apps         | `/services/web-applications#pwa`                           |
 | ↳ AI-powered features          | `/services/web-applications#ai`                            |
 | ↳ Business automation          | `/services/web-applications#automation`                    |
+| Mobile Apps                    | `/services/mobile-apps`                                    |
+| ↳ iOS & Android apps           | `/services/mobile-apps#ios-android`                        |
+| ↳ Offline-first & sync         | `/services/mobile-apps#offline-sync`                       |
+| ↳ Widgets & device features    | `/services/mobile-apps#device-features`                    |
+| ↳ App store launch             | `/services/mobile-apps#store-launch`                       |
 | Work                           | `/#work` for now (own page once there are 4+ case studies) |
 | About                          | `/#about` for now (own page later if needed)               |
 | Guides                         | `/guides` (index) and `/guides/<slug>`: later, see backlog |
@@ -93,6 +104,11 @@ established and matches the service name. (Dec 2026: the service was renamed fro
    sections.
 5. **`/services` stays,** as a short page that routes people to the right
    service, not a catalogue.
+
+6. **Mobile Apps became a third service (Dec 2026),** which reverses the
+   retirement of Hybrid Mobile Apps in decision 2. There are now two apps to
+   prove it: BasketOwl and Sola Mood. Mentions of "two services" elsewhere in
+   this plan describe the original November scope.
 
 ## Messaging: web applications serve two audiences
 
@@ -224,7 +240,7 @@ Align step 1 with the structure:
 | ---------------------------------- | -------------------------------- |
 | `/services/progressive-web-apps`   | `/services/web-applications#pwa` |
 | `/services/ai-agents-solutions`    | `/services/web-applications#ai`  |
-| `/services/hybrid-apps`            | `/services`                      |
+| `/services/hybrid-apps`            | `/services/mobile-apps`          |
 | `/services/chrome-extensions`      | `/services`                      |
 | `/services/websites-old`           | `/services/websites`             |
 | `/solutions`                       | `/services`                      |
@@ -258,7 +274,7 @@ keeps the `#section` fragment in the target.
 RewriteEngine On
 RewriteRule ^services/progressive-web-apps/?$ /services/web-applications#pwa [NE,R=301,L]
 RewriteRule ^services/ai-agents-solutions/?$ /services/web-applications#ai [NE,R=301,L]
-RewriteRule ^services/hybrid-apps/?$ /services [R=301,L]
+RewriteRule ^services/hybrid-apps/?$ /services/mobile-apps [R=301,L]
 RewriteRule ^services/chrome-extensions/?$ /services [R=301,L]
 RewriteRule ^services/websites-old/?$ /services/websites [R=301,L]
 RewriteRule ^solutions(/.*)?$ /services [R=301,L]
@@ -273,7 +289,7 @@ both industry pages and the draft `/solutions/healthcare/website-copy`.
 # Retired service and industry pages (services restructure, Nov 2026)
 location ~ ^/services/progressive-web-apps/?$ { return 301 /services/web-applications#pwa; }
 location ~ ^/services/ai-agents-solutions/?$  { return 301 /services/web-applications#ai; }
-location ~ ^/services/hybrid-apps/?$          { return 301 /services; }
+location ~ ^/services/hybrid-apps/?$          { return 301 /services/mobile-apps; }
 location ~ ^/services/chrome-extensions/?$    { return 301 /services; }
 location ~ ^/services/websites-old/?$         { return 301 /services/websites; }
 location ~ ^/solutions(/.*)?$                 { return 301 /services; }
@@ -319,7 +335,7 @@ of the nav.
 - Every anchor in the URL table exists on its page.
 - Each retired URL redirects to its target (checked on the production server
   once the redirects are configured).
-- `/services` shows exactly two services, their sections and a wizard link.
+- `/services` shows exactly three services, their sections and a wizard link.
 - The web apps page speaks to both audiences with equal weight: read it as a
   local business owner and as a founder, and both should see themselves.
 - The header nav matches the agreed structure, and its numbers match.

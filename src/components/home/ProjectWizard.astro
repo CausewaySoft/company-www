@@ -15,13 +15,14 @@ export interface Props {
 
 const { responseTime } = Astro.props;
 
-// Mirrors the two services' sections (docs/services-restructure-plan.md).
+// Mirrors the three services' sections (docs/services-restructure-plan.md).
 // `key` is what ?service= preselects.
 const projectTypes = [
   { value: 'Business website', desc: 'A site that wins enquiries', key: 'website' },
   { value: 'E-commerce', desc: 'Sell or take bookings online', key: 'ecommerce' },
   { value: 'Business application', desc: 'Portals, tools and systems', key: 'web-app' },
   { value: 'SaaS or MVP', desc: 'A new digital product', key: 'saas' },
+  { value: 'Mobile app', desc: 'For iPhone, Android or both', key: 'mobile-app' },
   { value: 'AI-powered solution', desc: 'Assistants and automation', key: 'ai' },
   { value: 'Something else', desc: 'Tell me in the next step', key: 'other' },
   { value: 'Not sure yet', desc: 'We’ll work it out together', key: 'unsure' },
@@ -601,6 +602,9 @@ const steps = ['What you’re building', 'Your idea', 'Project details', 'Your d
     custom: 'web-app', // older links used "custom" for business software
     saas: 'saas',
     mvp: 'saas',
+    'mobile-app': 'mobile-app',
+    'mobile-apps': 'mobile-app',
+    app: 'mobile-app',
     ai: 'ai',
   };
 

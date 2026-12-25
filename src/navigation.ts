@@ -15,6 +15,10 @@ export const headerData = {
           href: '/services/web-applications',
         },
         {
+          text: 'Mobile Apps',
+          href: '/services/mobile-apps',
+        },
+        {
           text: 'All Services',
           href: '/services',
         },
@@ -48,6 +52,10 @@ export const footerData = {
         {
           text: 'Web Applications',
           href: '/services/web-applications',
+        },
+        {
+          text: 'Mobile Apps',
+          href: '/services/mobile-apps',
         },
       ],
     },

@@ -48,7 +48,7 @@ Rules that follow from it, used in this pass:
 | 2 | Is Causeway Renovations an external client? | No change to how it's framed. |
 | 3 | What exactly do the "AI-powered business interactions" do? | The description is unchanged; it needs your detail. |
 | 4 | Any measurable result for either project? | The label "Outcome" became "Built for" until there are real results. |
-| 5 | Do you offer native mobile apps? | "Mobile apps" was removed from the Home title and default description, because no service page offers them. Add it back if you do. |
+| 5 | Do you offer native mobile apps? | "Mobile apps" was removed from the Home title and default description, because no service page offered them. Answered Dec 2026: yes, they are now the third service and back in both. |
 
 ---
 
