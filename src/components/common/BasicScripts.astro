@@ -11,11 +11,11 @@ import { UI } from 'astrowind:config';
 
   //
   // Shared enquiry submission: every form on the site posts through this one
-  // function to /forms/contact.php (the legacy #contact-form handler below,
+  // function to /api/enquiry (the legacy #contact-form handler below,
   // the contact page form and the project wizard). Resolves on a 2xx reply.
   //
   window.causewaySoftSendEnquiry = function (form) {
-    return fetch('/forms/contact.php', {
+    return fetch('/api/enquiry', {
       method: 'POST',
       headers: {
         'X-Requested-With': 'XMLHttpRequest',
