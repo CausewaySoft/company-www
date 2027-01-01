@@ -11,7 +11,7 @@ export const prerender = true;
 
 /*
  * Written to describe what the site actually does (Nov 2026):
- * - contact form and project wizard emails sent via /forms/contact.php
+ * - contact form and project wizard emails sent by a Cloudflare Worker through Resend (/api/enquiry)
  * - Google Analytics 4 in production (PUBLIC_GOOGLE_ANALYTICS_ID)
  * - Calendly for booking calls; fonts are self-hosted
  * Review with a professional before relying on it, and keep it in sync with
@@ -19,7 +19,7 @@ export const prerender = true;
  */
 ---
 
-<LegalPage metadata={metadata} title="Privacy Policy" updated="November 16, 2026">
+<LegalPage metadata={metadata} title="Privacy Policy" updated="January 1, 2027">
   <section>
     <h2>1. Who we are</h2>
     <p>
@@ -101,7 +101,8 @@ export const prerender = true;
       >. The website works normally without them.
     </p>
     <p>
-      Our website’s fonts are hosted on our own server, so loading them doesn’t send your information to a third party.
+      Our website’s fonts are served from the website itself, so loading them doesn’t send your information to a third
+      party.
     </p>
   </section>
 
@@ -109,7 +110,9 @@ export const prerender = true;
     <h2>5. Who we share your information with</h2>
     <p>We only share your information with service providers who help us run our business, including:</p>
     <ul>
-      <li>our website and email hosting providers, which store and deliver the messages you send us;</li>
+      <li>Cloudflare, which hosts our website and processes the forms you send;</li>
+      <li>Resend, which delivers your form messages to our inbox;</li>
+      <li>our email hosting provider, which stores the messages you send us;</li>
       <li>Google, which provides our website analytics;</li>
       <li>
         Calendly, if you choose to book a call with us. Calendly collects the details you enter under its own privacy
@@ -125,9 +128,10 @@ export const prerender = true;
   <section>
     <h2>6. International transfers</h2>
     <p>
-      Some of our service providers, such as Google and Calendly, may process information outside the UK, including in
-      the United States. Where they do, the transfer is protected by safeguards recognised under UK data protection law,
-      such as the UK–US data bridge or the UK International Data Transfer Addendum to standard contractual clauses.
+      Some of our service providers, such as Cloudflare, Resend, Google and Calendly, may process information outside
+      the UK, including in the United States. Where they do, the transfer is protected by safeguards recognised under UK
+      data protection law, such as the UK–US data bridge or the UK International Data Transfer Addendum to standard
+      contractual clauses.
     </p>
   </section>
 

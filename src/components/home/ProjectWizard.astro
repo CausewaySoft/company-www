@@ -4,8 +4,8 @@
  *
  * Four short steps in one <form>. Hidden steps keep their values, so going
  * Back preserves everything. On the last step it submits through the site's
- * shared enquiry path (`sendEnquiry` → /forms/contact.php), the same one the
- * general contact form uses. contact.php adds the optional project fields to
+ * shared enquiry path (`sendEnquiry` → /api/enquiry), the same one the
+ * general contact form uses. worker/index.ts adds the optional project fields to
  * the email.
  */
 export interface Props {
@@ -36,9 +36,15 @@ const steps = ['What you’re building', 'Your idea', 'Project details', 'Your d
 ---
 
 <div class="pw" data-bs-wizard>
-  <form class="pw__form" id="bs-project-form" action="/forms/contact.php" method="post" novalidate data-bs-wizard-form>
+  <form class="pw__form" id="bs-project-form" action="/api/enquiry" method="post" novalidate data-bs-wizard-form>
     <input type="hidden" name="enquiry_type" value="Project" />
     <input type="hidden" name="subject" value="Project enquiry" data-bs-subject />
+
+    <!-- Spam trap: real people never see or fill this (see worker/index.ts) -->
+    <div hidden>
+      <label for="pw-website">Leave this empty</label>
+      <input id="pw-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
 
     <div class="pw__progress">
       <p class="bs-mono pw__progress-label" aria-live="polite">
