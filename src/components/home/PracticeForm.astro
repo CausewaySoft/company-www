@@ -1,0 +1,246 @@
+---
+/**
+ * Short enquiry form for /websites-for-accountants. Same submission path as
+ * the other forms (`sendEnquiry` → /forms/contact.php) and only uses fields
+ * contact.php already emails: company, existing_url, start, project_type.
+ */
+export interface Props {
+  /** Offer the Christmas launch; the option is removed at `cutoff` */
+  christmas: boolean;
+  cutoff: string;
+}
+
+const { christmas, cutoff } = Astro.props;
+---
+
+<form class="pf" id="practice-form" action="/forms/contact.php" method="post" data-practice-form>
+  <input type="hidden" name="subject" value="Accountants website enquiry" />
+  <input type="hidden" name="enquiry_type" value="Websites for accountants" />
+  <input type="hidden" name="project_type" value="Accounting practice website" />
+
+  <div class="pf__row">
+    <div class="pf__field">
+      <label class="bs-mono" for="pf-name">Your name</label>
+      <input id="pf-name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="pf__field">
+      <label class="bs-mono" for="pf-email">Email</label>
+      <input id="pf-email" name="email" type="email" autocomplete="email" required />
+    </div>
+    <div class="pf__field">
+      <label class="bs-mono" for="pf-company">Practice name</label>
+      <input id="pf-company" name="company" type="text" autocomplete="organization" required />
+    </div>
+    <div class="pf__field">
+      <label class="bs-mono" for="pf-url">Current website (optional)</label>
+      <input id="pf-url" name="existing_url" type="text" inputmode="url" autocomplete="url" />
+    </div>
+  </div>
+
+  <fieldset class="pf__when">
+    <legend class="bs-mono">When would you like to launch?</legend>
+    <div class="pf__chips">
+      {
+        christmas && (
+          <label data-until={cutoff}>
+            <input type="radio" name="start" value="Before Christmas" />
+            <span>Before Christmas</span>
+          </label>
+        )
+      }
+      <label>
+        <input type="radio" name="start" value="January or February" />
+        <span>January or February</span>
+      </label>
+      <label>
+        <input type="radio" name="start" value="Not sure yet" />
+        <span>Not sure yet</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="pf__field">
+    <label class="bs-mono" for="pf-message">What should your website do better?</label>
+    <textarea id="pf-message" name="message" rows="4" required></textarea>
+  </div>
+
+  <div class="pf__submit">
+    <button class="bs-btn" type="submit">
+      <span data-text>Ask about a place</span>
+      <span class="bs-arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="pf__note">We only use your details to reply. See our <a href="/privacy">privacy policy</a>.</p>
+  </div>
+
+  <p class="pf__err" role="alert" data-err hidden>
+    Your message wasn’t sent. Please try again, or email <a class="emailLink" href="mailto:">our studio address</a>.
+  </p>
+</form>
+
+<div class="pf__ok" data-practice-ok tabindex="-1" hidden>
+  <p class="bs-display">Thanks, that’s with us.</p>
+  <p>Mateusz will reply within one business day.</p>
+</div>
+
+<style>
+  .pf {
+    display: grid;
+    gap: 32px;
+  }
+
+  .pf__row {
+    display: grid;
+    gap: 28px 32px;
+  }
+
+  .pf__field label,
+  .pf__when legend {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .pf__field input,
+  .pf__field textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid color-mix(in srgb, var(--bs-muted) 35%, var(--bs-rule));
+    border-radius: 0;
+    background: var(--bs-surface);
+    color: var(--bs-ink);
+    font: inherit;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .pf__field textarea {
+    resize: vertical;
+  }
+
+  .pf__field :is(input, textarea):is(:focus, :user-invalid) {
+    border-color: var(--bs-signal);
+  }
+
+  .pf__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pf__chips label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .pf__chips input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pf__chips span {
+    display: block;
+    padding: 11px 16px;
+    border: 1px solid color-mix(in srgb, var(--bs-muted) 35%, var(--bs-rule));
+    background: var(--bs-surface);
+    color: var(--bs-ink);
+  }
+
+  .pf__chips input:checked + span {
+    border-color: var(--bs-signal);
+    box-shadow: inset 0 0 0 1px var(--bs-signal);
+  }
+
+  .pf__chips input:focus-visible + span {
+    outline: 2px solid var(--bs-signal);
+    outline-offset: 3px;
+  }
+
+  .pf__submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .pf__submit .bs-btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .pf__note {
+    font-size: 14px;
+    color: var(--bs-muted);
+  }
+
+  .pf__note a,
+  .pf__err a {
+    color: var(--bs-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .pf__err {
+    padding-top: 14px;
+    border-top: 2px solid var(--bs-signal);
+    color: var(--bs-ink);
+  }
+
+  .pf__ok {
+    padding-top: 20px;
+    border-top: 2px solid var(--bs-signal);
+    font-size: 18px;
+  }
+
+  .pf__ok:focus {
+    outline: none;
+  }
+
+  .pf__ok .bs-display {
+    margin-bottom: 12px;
+    font-size: clamp(34px, 4vw, 52px);
+  }
+
+  @media (min-width: 640px) {
+    .pf__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { sendEnquiry } from './enquiry';
+
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('[data-practice-form]');
+    const ok = document.querySelector<HTMLElement>('[data-practice-ok]');
+    if (!form || !ok || form.dataset.ready) return;
+    form.dataset.ready = 'true';
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const text = form.querySelector<HTMLElement>('[data-text]')!;
+    const err = form.querySelector<HTMLElement>('[data-err]')!;
+    const label = text.textContent;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled || !form.reportValidity()) return;
+      button.disabled = true;
+      text.textContent = 'Sending…';
+      err.hidden = true;
+      try {
+        await sendEnquiry(form);
+        form.hidden = true;
+        ok.hidden = false;
+        ok.focus();
+      } catch (error) {
+        console.error('Practice enquiry error:', error);
+        err.hidden = false;
+      } finally {
+        button.disabled = false;
+        text.textContent = label;
+      }
+    });
+  });
+</script>

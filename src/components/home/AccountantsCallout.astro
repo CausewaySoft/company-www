@@ -1,0 +1,68 @@
+---
+/** Points accountants on the service pages to /websites-for-accountants. */
+import { Image } from 'astro:assets';
+import home from '~/assets/images/solutions/accountants/home.png';
+import { accountantsHref } from './accountants-offer';
+---
+
+<section class="bs-section bs-section--tight" id="accountants" aria-labelledby="accountants-title">
+  <div class="bs-wrap">
+    <div class="ac bs-grid">
+      <div class="ac__text">
+        <p class="bs-mono">For accounting practices</p>
+        <h2 id="accountants-title" class="ac__title bs-display">Run an accountancy practice?</h2>
+        <p class="ac__desc">
+          We’ve built a website just for accountants, with instant quotes, 15 tax calculators and call booking. We
+          tailor it to your practice.
+        </p>
+        <a class="bs-link" href={accountantsHref}>See websites for accountants <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="ac__media" href={accountantsHref} tabindex="-1" aria-hidden="true">
+        <Image src={home} alt="" widths={[640, 960, 1280]} sizes="(min-width: 900px) 50vw, 100vw" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ac {
+    padding-top: clamp(28px, 3vw, 40px);
+    border-top: 1px solid var(--bs-rule);
+    row-gap: 32px;
+    align-items: center;
+  }
+
+  .ac__text,
+  .ac__media {
+    grid-column: 1 / -1;
+  }
+
+  .ac__title {
+    margin-top: 14px;
+    font-size: clamp(36px, 4.4vw, 64px);
+  }
+
+  .ac__desc {
+    margin-block: 18px 24px;
+    max-width: 30em;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .ac__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--bs-rule);
+  }
+
+  @media (min-width: 900px) {
+    .ac__text {
+      grid-column: 1 / span 5;
+    }
+
+    .ac__media {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

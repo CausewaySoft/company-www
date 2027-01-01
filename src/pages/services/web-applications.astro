@@ -22,6 +22,7 @@ import ColumnSteps from '~/components/home/ColumnSteps.astro';
 import ClosingCta from '~/components/home/ClosingCta.astro';
 import FaqList from '~/components/home/FaqList.astro';
 import OfferRows from '~/components/home/OfferRows.astro';
+import AccountantsCallout from '~/components/home/AccountantsCallout.astro';
 import { bookingHref, innerNavItems, footerLinks, serviceLinks, headerCta } from '~/components/home/nav';
 
 import { getProjects } from '~/utils/projects';
@@ -264,6 +265,9 @@ const faqs = [
         </div>
       </div>
     </section>
+
+    <!-- Ready-made route for accounting practices -->
+    <AccountantsCallout />
 
     <!-- 03 Proof -->
     <WorkIndex
