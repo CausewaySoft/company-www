@@ -36,6 +36,7 @@ const { items, cta, bookingHref } = Astro.props;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 // Numbers follow the home-page sections, so plain items don't take one
 const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).filter((x) => !x.plain).length)));
+import BasaltTransition from './BasaltTransition.astro';
 ---
 
 <header class="bsh" id="bs-header" data-scrolled="false">
@@ -129,14 +130,17 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
           <span class="bs-arrow" aria-hidden="true">→</span>
         </a>
         <a class="bs-link" href={bookingHref} target="_blank" rel="noopener">
-          Book a free discovery call <span aria-hidden="true">↗</span>
+          Book a free 30-minute call <span aria-hidden="true">↗</span>
           <span class="sr-only">(opens in a new tab)</span>
         </a>
-        <p class="bs-mono">Belfast, Northern Ireland</p>
+        <p class="bs-mono">Belfast, NI.</p>
       </div>
     </div>
   </div>
 </header>
+
+<!-- Page transition: basalt columns rise under the header -->
+<BasaltTransition />
 
 <style>
   .bsh {
@@ -148,13 +152,13 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     background: transparent;
     border-bottom: 1px solid transparent;
     transition:
-      background-color 0.3s var(--bs-ease),
-      border-color 0.3s var(--bs-ease);
+      background-color var(--bs-dur-base) var(--bs-ease),
+      border-color var(--bs-dur-base) var(--bs-ease);
   }
 
   .bsh[data-scrolled='true'],
   .bsh[data-open='true'] {
-    background: var(--bs-bg);
+    background: var(--bs-ground);
     border-bottom-color: var(--bs-rule);
   }
 
@@ -163,7 +167,7 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     align-items: center;
     gap: 24px;
     height: 72px;
-    transition: height 0.3s var(--bs-ease);
+    transition: height var(--bs-dur-base) var(--bs-ease);
   }
 
   .bsh[data-scrolled='true'] .bsh__bar {
@@ -180,9 +184,9 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
   }
 
   .bsh__mark {
-    width: 30px;
+    width: 33px;
     height: auto;
-    transition: transform 0.6s var(--bs-ease);
+    transition: transform var(--bs-dur-draw) var(--bs-ease);
   }
 
   .bsh__brand:hover .bsh__mark {
@@ -193,7 +197,7 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     font-family: var(--bs-font-display);
     font-stretch: 75%;
     font-weight: 800;
-    font-size: 22px;
+    font-size: 24px;
     letter-spacing: 0.01em;
     text-transform: uppercase;
     line-height: 1;
@@ -220,7 +224,7 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     gap: 6px;
     padding: 10px 12px;
     font-family: var(--bs-font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -229,7 +233,7 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
 
   .bsh__num {
     color: var(--bs-muted);
-    transition: color 0.2s;
+    transition: color var(--bs-dur-quick);
   }
 
   .bsh__link::after {
@@ -242,7 +246,7 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     background: var(--bs-signal);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.4s var(--bs-ease);
+    transition: transform var(--bs-dur-draw) var(--bs-ease);
   }
 
   .bsh__link:hover::after,
@@ -282,15 +286,15 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     left: 0;
     min-width: 230px;
     padding: 6px 0;
-    background: var(--bs-bg);
+    background: var(--bs-ground);
     border: 1px solid var(--bs-rule);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-4px);
     transition:
-      opacity 0.2s var(--bs-ease),
-      transform 0.2s var(--bs-ease),
-      visibility 0.2s;
+      opacity var(--bs-dur-quick) var(--bs-ease),
+      transform var(--bs-dur-quick) var(--bs-ease),
+      visibility var(--bs-dur-quick);
   }
 
   .bsh__item--sub:hover .bsh__sub,
@@ -306,8 +310,8 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     font-size: 14px;
     color: var(--bs-text);
     transition:
-      color 0.2s,
-      background-color 0.2s;
+      color var(--bs-dur-quick),
+      background-color var(--bs-dur-quick);
   }
 
   .bsh__sub a:hover {
@@ -329,7 +333,7 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     height: 40px;
     color: var(--bs-ink);
     border: 1px solid transparent;
-    transition: border-color 0.2s;
+    transition: border-color var(--bs-dur-quick);
   }
 
   .bsh__icon:hover {
@@ -362,14 +366,14 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     padding: 0 16px;
     border: 1px solid var(--bs-ink);
     font-family: var(--bs-font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bs-ink);
     transition:
-      background-color 0.25s var(--bs-ease),
-      color 0.25s var(--bs-ease);
+      background-color var(--bs-dur-base) var(--bs-ease),
+      color var(--bs-dur-base) var(--bs-ease);
   }
 
   .bsh__cta:hover {
@@ -407,7 +411,7 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
     position: fixed;
     inset: 72px 0 0 0;
     overflow-y: auto;
-    background: var(--bs-bg);
+    background: var(--bs-ground);
     border-top: 1px solid var(--bs-rule);
   }
 
@@ -538,6 +542,9 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
 </style>
 
 <script>
+  // Reveal on scroll for every Basalt page (every Basalt page has this header)
+  import './reveal';
+
   function initBasaltHeader() {
     const header = document.getElementById('bs-header');
     if (!header || header.dataset.ready) return;
@@ -615,16 +622,21 @@ const numbers = items.map((item, i) => (item.plain ? '' : pad(items.slice(0, i).
       .map((link) => document.getElementById(link.dataset.section!))
       .filter((s): s is HTMLElement => Boolean(s));
 
+    // Sections crossing the band at mid-screen. When none is (the hero, or
+    // a section that isn't in the nav), no item is marked.
+    const inBand = new Set<string>();
+
     let io: IntersectionObserver | undefined;
     if (sections.length && 'IntersectionObserver' in window) {
       io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            links.forEach((link) => {
-              if (link.dataset.section === entry.target.id) link.setAttribute('aria-current', 'true');
-              else link.removeAttribute('aria-current');
-            });
+            if (entry.isIntersecting) inBand.add(entry.target.id);
+            else inBand.delete(entry.target.id);
+          });
+          links.forEach((link) => {
+            if (inBand.has(link.dataset.section!)) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
           });
         },
         { rootMargin: '-45% 0px -50% 0px' }

@@ -26,12 +26,18 @@ CausewaySoft
 │   │   ├── E-commerce
 │   │   └── AI-enhanced websites
 │   │
-│   └── Web Applications & Custom Software
-│       ├── Business applications
-│       ├── SaaS & MVP development
-│       ├── Progressive Web Apps
-│       ├── AI-powered features
-│       └── Business automation
+│   ├── Web Applications
+│   │   ├── Business applications
+│   │   ├── SaaS & MVP development
+│   │   ├── Progressive Web Apps
+│   │   ├── AI-powered features
+│   │   └── Business automation
+│   │
+│   └── Mobile Apps
+│       ├── iOS & Android apps
+│       ├── Offline-first & sync
+│       ├── Widgets & device features
+│       └── App store launch
 │
 ├── Work
 │
@@ -48,36 +54,44 @@ CausewaySoft
 
 **The items under each service are sections on that service's page, not
 separate URLs.** Each section gets an anchor, so the nav, guides and redirects
-can link straight to it.
+can link straight to it. One exception (Dec 2026): website migration has its own
+page under Websites, because people search for it by platform. It isn't a
+service of its own.
 
 ## URLs and anchors
 
-| Item                               | URL                                                        |
-| ---------------------------------- | ---------------------------------------------------------- |
-| Services (router)                  | `/services`                                                |
-| Websites                           | `/services/websites`                                       |
-| ↳ Business websites                | `/services/websites#business-websites`                     |
-| ↳ E-commerce                       | `/services/websites#ecommerce`                             |
-| ↳ AI-enhanced websites             | `/services/websites#ai`                                    |
-| Web Applications & Custom Software | `/services/web-applications`                               |
-| ↳ Business applications            | `/services/web-applications#business-applications`         |
-| ↳ SaaS & MVP development           | `/services/web-applications#saas-mvp`                      |
-| ↳ Progressive Web Apps             | `/services/web-applications#pwa`                           |
-| ↳ AI-powered features              | `/services/web-applications#ai`                            |
-| ↳ Business automation              | `/services/web-applications#automation`                    |
-| Work                               | `/#work` for now (own page once there are 4+ case studies) |
-| About                              | `/#about` for now (own page later if needed)               |
-| Guides                             | `/guides` (index) and `/guides/<slug>`: later, see backlog |
-| Contact                            | `/contact` (and `/contact?type=project`)                   |
+| Item                           | URL                                                        |
+| ------------------------------ | ---------------------------------------------------------- |
+| Services (router)              | `/services`                                                |
+| Websites                       | `/services/websites`                                       |
+| ↳ Business websites            | `/services/websites#business-websites`                     |
+| ↳ E-commerce                   | `/services/websites#ecommerce`                             |
+| ↳ AI-enhanced websites         | `/services/websites#ai`                                    |
+| ↳ Website migration (own page) | `/services/website-migration`                              |
+| Web Applications               | `/services/web-applications`                               |
+| ↳ Business applications        | `/services/web-applications#business-applications`         |
+| ↳ SaaS & MVP development       | `/services/web-applications#saas-mvp`                      |
+| ↳ Progressive Web Apps         | `/services/web-applications#pwa`                           |
+| ↳ AI-powered features          | `/services/web-applications#ai`                            |
+| ↳ Business automation          | `/services/web-applications#automation`                    |
+| Mobile Apps                    | `/services/mobile-apps`                                    |
+| ↳ iOS & Android apps           | `/services/mobile-apps#ios-android`                        |
+| ↳ Offline-first & sync         | `/services/mobile-apps#offline-sync`                       |
+| ↳ Widgets & device features    | `/services/mobile-apps#device-features`                    |
+| ↳ App store launch             | `/services/mobile-apps#store-launch`                       |
+| Work                           | `/#work` for now (own page once there are 4+ case studies) |
+| About                          | `/#about` for now (own page later if needed)               |
+| Guides                         | `/guides` (index) and `/guides/<slug>`: later, see backlog |
+| Contact                        | `/contact` (and `/contact?type=project`)                   |
 
 Keeping `/services/web-applications` as the URL is recommended: it's
-established, and the page title can still say "Web Applications & Custom
-Software".
+established and matches the service name. (Dec 2026: the service was renamed from
+"Web Applications & Custom Software" to "Web Applications".)
 
 ## Decisions
 
 1. **Two services:** Websites (proof: Causeway Renovations) and Web
-   Applications & Custom Software (proof: BibleQuest). PWAs merge into the
+   Applications (proof: BibleQuest). PWAs merge into the
    second.
 2. **Retire** Hybrid Mobile Apps, Chrome Extensions, AI-Powered Solutions (as a
    standalone page) and the old Websites page. Projects of those kinds can still
@@ -90,6 +104,11 @@ Software".
    sections.
 5. **`/services` stays,** as a short page that routes people to the right
    service, not a catalogue.
+
+6. **Mobile Apps became a third service (Dec 2026),** which reverses the
+   retirement of Hybrid Mobile Apps in decision 2. There are now two apps to
+   prove it: BasketOwl and Sola Mood. Mentions of "two services" elsewhere in
+   this plan describe the original November scope.
 
 ## Messaging: web applications serve two audiences
 
@@ -168,7 +187,7 @@ The page already has a Basalt redesign. Changes:
 
 - Two large options, each listing its sections as anchor links:
   - **Websites:** business websites, e-commerce, AI-enhanced websites.
-  - **Web Applications & Custom Software:** business applications, SaaS &
+  - **Web Applications:** business applications, SaaS &
     MVPs, PWAs, AI-powered features, business automation.
 - "Not sure which? Start a project" → wizard (step 1 has "Not sure yet"). Add
   a link to the "Web Apps vs Websites" guide once it exists.
@@ -182,8 +201,8 @@ plan (index page, the four guides, the setup question) lives in
 
 ### 5. Navigation
 
-**Header (Basalt pages), now:** Services ▾ (Websites, Web Applications & Custom
-Software, All services) · Work · About · **Contact** (CTA), numbered 01
+**Header (Basalt pages), now:** Services ▾ (Websites, Web
+Applications, All services) · Work · About · **Contact** (CTA), numbered 01
 Services, 02 Work, 03 About.
 
 - "Process" leaves the nav (it's still a section on the home page), so the nav
@@ -221,7 +240,7 @@ Align step 1 with the structure:
 | ---------------------------------- | -------------------------------- |
 | `/services/progressive-web-apps`   | `/services/web-applications#pwa` |
 | `/services/ai-agents-solutions`    | `/services/web-applications#ai`  |
-| `/services/hybrid-apps`            | `/services`                      |
+| `/services/hybrid-apps`            | `/services/mobile-apps`          |
 | `/services/chrome-extensions`      | `/services`                      |
 | `/services/websites-old`           | `/services/websites`             |
 | `/solutions`                       | `/services`                      |
@@ -255,7 +274,7 @@ keeps the `#section` fragment in the target.
 RewriteEngine On
 RewriteRule ^services/progressive-web-apps/?$ /services/web-applications#pwa [NE,R=301,L]
 RewriteRule ^services/ai-agents-solutions/?$ /services/web-applications#ai [NE,R=301,L]
-RewriteRule ^services/hybrid-apps/?$ /services [R=301,L]
+RewriteRule ^services/hybrid-apps/?$ /services/mobile-apps [R=301,L]
 RewriteRule ^services/chrome-extensions/?$ /services [R=301,L]
 RewriteRule ^services/websites-old/?$ /services/websites [R=301,L]
 RewriteRule ^solutions(/.*)?$ /services [R=301,L]
@@ -270,7 +289,7 @@ both industry pages and the draft `/solutions/healthcare/website-copy`.
 # Retired service and industry pages (services restructure, Nov 2026)
 location ~ ^/services/progressive-web-apps/?$ { return 301 /services/web-applications#pwa; }
 location ~ ^/services/ai-agents-solutions/?$  { return 301 /services/web-applications#ai; }
-location ~ ^/services/hybrid-apps/?$          { return 301 /services; }
+location ~ ^/services/hybrid-apps/?$          { return 301 /services/mobile-apps; }
 location ~ ^/services/chrome-extensions/?$    { return 301 /services; }
 location ~ ^/services/websites-old/?$         { return 301 /services/websites; }
 location ~ ^/solutions(/.*)?$                 { return 301 /services; }
@@ -295,7 +314,7 @@ for p in /services/progressive-web-apps /services/ai-agents-solutions /services/
 
 ## Phases
 
-1. **Web Applications & Custom Software page:** Basalt rebuild with the two
+1. **Web Applications page:** Basalt rebuild with the two
    routes and five sections.
 2. **Websites page:** add the three named sections, keeping the length in
    check.
@@ -316,7 +335,7 @@ of the nav.
 - Every anchor in the URL table exists on its page.
 - Each retired URL redirects to its target (checked on the production server
   once the redirects are configured).
-- `/services` shows exactly two services, their sections and a wizard link.
+- `/services` shows exactly three services, their sections and a wizard link.
 - The web apps page speaks to both audiences with equal weight: read it as a
   local business owner and as a founder, and both should see themselves.
 - The header nav matches the agreed structure, and its numbers match.

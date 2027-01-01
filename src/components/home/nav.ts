@@ -7,10 +7,13 @@ export const bookingHref = 'https://calendly.com/causewaysoft';
 export const reviewCallHref = 'https://calendly.com/causewaysoft/30min';
 export const linkedInHref = 'https://www.linkedin.com/company/causewaysoft';
 
-// The two services (see docs/services-restructure-plan.md)
+// The three services (see docs/services-restructure-plan.md), plus the
+// migration page, which belongs to Websites
 export const serviceLinks = [
   { text: 'Websites', href: '/services/websites' },
-  { text: 'Web applications & custom software', href: '/services/web-applications' },
+  { text: 'Website migration', href: '/services/website-migration' },
+  { text: 'Web applications', href: '/services/web-applications' },
+  { text: 'Mobile apps', href: '/services/mobile-apps' },
   { text: 'All services', href: '/services' },
 ];
 

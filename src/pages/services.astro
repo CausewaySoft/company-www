@@ -3,8 +3,8 @@
  * Services: a short router page, not a catalogue.
  * Plan: docs/services-restructure-plan.md (phase 3)
  *
- * Two services, each listing its sections as anchor links. AI and
- * automation are part of both rather than a service of their own.
+ * Three services, each listing its sections as anchor links. AI and
+ * automation are part of the first two rather than a service of their own.
  */
 import Layout from '~/layouts/PageLayout.astro';
 
@@ -19,9 +19,9 @@ import ClosingCta from '~/components/home/ClosingCta.astro';
 import { bookingHref, innerNavItems, footerLinks, headerCta } from '~/components/home/nav';
 
 const metadata = {
-  title: 'Services: Websites, Web Applications & Custom Software',
+  title: 'Services: websites, web applications & mobile apps',
   description:
-    'Two services from an independent studio in Belfast: websites that win you business, and web applications and custom software that build a product or improve how your business operates.',
+    'Three services from an independent studio in Belfast: websites that win you business, web applications that improve how it operates, and mobile apps for iOS and Android.',
 };
 
 const services = [
@@ -36,11 +36,12 @@ const services = [
       { text: 'Business websites', href: '/services/websites#business-websites' },
       { text: 'E-commerce', href: '/services/websites#ecommerce' },
       { text: 'AI-enhanced websites', href: '/services/websites#ai' },
+      { text: 'Website migration', href: '/services/website-migration' },
     ],
   },
   {
     index: '02',
-    title: 'Web Applications & Custom Software',
+    title: 'Web applications',
     promise: 'Build a digital product. Improve how your business operates.',
     description:
       'Custom software that runs in the browser, from a founder’s first MVP to the portals, tools and automation an established business runs on.',
@@ -53,12 +54,28 @@ const services = [
       { text: 'Business automation', href: '/services/web-applications#automation' },
     ],
   },
+  {
+    index: '03',
+    title: 'Mobile apps',
+    promise: 'Put your product on people’s phones.',
+    description:
+      'iOS and Android apps, from one Expo codebase or fully native, designed to work offline and taken all the way to the app stores.',
+    href: '/services/mobile-apps',
+    sections: [
+      { text: 'iOS & Android apps', href: '/services/mobile-apps#ios-android' },
+      { text: 'Offline-first & sync', href: '/services/mobile-apps#offline-sync' },
+      { text: 'Widgets & device features', href: '/services/mobile-apps#device-features' },
+      { text: 'App store launch', href: '/services/mobile-apps#store-launch' },
+    ],
+  },
 ];
 
 // The other services' links for the footer row, minus "All services" (we're on it)
 const footerServices = [
   { text: 'Websites', href: '/services/websites' },
+  { text: 'Website migration', href: '/services/website-migration' },
   { text: 'Web applications', href: '/services/web-applications' },
+  { text: 'Mobile apps', href: '/services/mobile-apps' },
 ];
 ---
 
@@ -71,19 +88,21 @@ const footerServices = [
       <div class="bs-wrap">
         <div class="sintro__meta bs-mono">
           <p>Services · Belfast, Northern Ireland</p>
-          <p>Two services, one engineer</p>
+          <p>Websites · Web applications · Mobile apps</p>
         </div>
         <h1 id="services-title" class="sintro__title bs-display">
-          Websites and software, built properly<span class="sintro__stop">.</span>
+          <span class="sintro__line">Three services.</span>
+          <span class="sintro__line">One engineer<span class="sintro__stop">.</span></span>
         </h1>
         <p class="sintro__lede bs-lede">
-          Two things, done well: websites that win you business, and custom software that builds a product or improves
-          how your business operates. AI and automation are part of both, where they genuinely help.
+          Websites for businesses that want more enquiries. Web applications for founders building a product and teams
+          still running on spreadsheets. Mobile apps for products people use every day. AI and automation where they
+          genuinely help.
         </p>
       </div>
     </section>
 
-    <!-- The two services -->
+    <!-- The three services -->
     <section class="sroutes" aria-label="Our services">
       <div class="bs-wrap">
         <ol class="svc2">
@@ -111,7 +130,7 @@ const footerServices = [
                     ))}
                   </ul>
                   <a class="bs-link svc2__cta" href={s.href}>
-                    Explore {s.title.split(' &')[0].toLowerCase()} <span aria-hidden="true">→</span>
+                    Explore {s.title.toLowerCase()} <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </li>
@@ -127,13 +146,18 @@ const footerServices = [
       </div>
     </section>
 
-    <ClosingCta bookingHref={bookingHref} index="03" />
+    <ClosingCta bookingHref={bookingHref} index="04" />
   </div>
 
   <BasaltFooter slot="footer" links={footerLinks} services={footerServices} />
 </Layout>
 
 <style>
+  /* One sentence per line */
+  .sintro__line {
+    display: block;
+  }
+
   /* Intro */
   .sintro {
     padding-top: clamp(28px, 4.5vw, 56px);
@@ -165,11 +189,11 @@ const footerServices = [
     margin-top: clamp(24px, 3vw, 36px);
   }
 
-  /* The two services */
+  /* The three services */
   .sroutes {
     position: relative;
     z-index: 1;
-    background: var(--bs-bg);
+    background: var(--bs-ground);
     padding-bottom: clamp(72px, 10vw, 144px);
   }
 
@@ -205,7 +229,7 @@ const footerServices = [
     background-size: 0 2px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.5s var(--bs-ease);
+    transition: background-size var(--bs-dur-draw) var(--bs-ease);
   }
 
   .svc2__title a:hover,
@@ -242,7 +266,7 @@ const footerServices = [
     padding-block: 11px;
     font-size: 15px;
     color: var(--bs-ink);
-    transition: color 0.2s var(--bs-ease);
+    transition: color var(--bs-dur-quick) var(--bs-ease);
   }
 
   .svc2__links a:hover {

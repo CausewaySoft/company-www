@@ -5,6 +5,192 @@ but not scheduled. Newest first.
 
 ---
 
+## Basalt-column page transition: develop it further (motion backlog)
+
+**Status:** The first version is live on `feature/motion` and Mateusz says it
+"looks right"; further work is open
+**Area:** `src/components/home/BasaltTransition.astro` (rendered by
+`BasaltHeader`); the cross-fade switch-off in `basalt.css`
+**Added:** 2026-11-18
+
+### Where it stands
+
+On a page change, 12 columns in four groups of three (two groups on phones)
+rise under the header, then sink back once the next page has loaded. Each
+group moves as one stone shaped / ‾ \ (Mateusz's direction), shaded like a lit
+prism. The groups start at uneven times (0–150ms apart). It takes about 0.35s up
+and 0.37s down. A signal line draws along the top while a slow page is still
+loading. With reduced motion, the page just swaps instantly. The history and
+decisions are in `docs/motion-plan.md`.
+
+### Ideas to explore
+
+These are not agreed yet; each needs trying in a real browser.
+
+1. **Direction-aware:** going _back_ (browser back, or a link to a parent page)
+   sinks the stones in the opposite order, so forward and back feel different.
+2. **A different skyline each time:** shuffle the group order per page change
+   (from a fixed set, so it never looks random-noisy), so repeat visits don't
+   feel mechanical.
+3. **Uneven stones:** vary group widths slightly, and the steepness of each
+   / ‾ \ top, like real columns that are never identical.
+4. **Hand-off to the new page:** as the stones sink, the new page's first
+   heading is "set in stone" (motion plan step 4), so the transition and the
+   page's first move read as one gesture.
+5. **One signal stone:** on the way to the project planner (`/contact?type=project`)
+   only, one group carries a signal-orange top face: a quiet "you're starting
+   something".
+6. **Truer tops:** draw the / ‾ \ with real hexagon proportions (30° slants),
+   possibly as one SVG or CSS shape per group, instead of three clipped
+   columns.
+7. **Weight and sound of the stone:** try a tiny settle at the top (overshoot
+   0–2px, then rest) to suggest mass, without becoming bouncy (principle 1:
+   geological, not elastic).
+8. **Grain in motion:** link to "Basalt sand". The grain on the stones could
+   drift as they move.
+
+### To check before tuning
+
+- **Real devices:** test on a mid-range phone and an older laptop. The motion
+  only uses transforms, but 12 full-height layers with grain should be checked
+  for dropped frames.
+- **Browsers:** Safari and Firefox, where view transitions behave differently.
+  The router falls back to a plain swap, and the columns should still work.
+- **Speed:** the first version's timing felt right to Mateusz. Keep the total
+  under about 0.75s.
+
+---
+
+## Column-shape image reveals (motion backlog)
+
+**Status:** Idea, set aside on purpose during the motion pass
+**Area:** `src/components/home/WorkIndex.astro` (work images),
+`src/components/home/Founder.astro` (portrait)
+**Added:** 2026-11-18
+
+### The idea
+
+As a work image or the founder portrait enters, it opens upward through the
+slanted column profile the portrait already uses (`clip-path` from closed to
+the slanted shape, about 900ms, once).
+
+### Why it's on the backlog
+
+Mateusz agreed that motion should stay only where it carries the stone idea:
+headings "set in stone" and the process columns. Revealing every image would
+bring back the "everything animates" feel that the motion pass removed.
+Worth reconsidering for one image only, perhaps the full-width lead plate on
+Home, if a page ever feels too still.
+
+---
+
+## Self-audit counter: a small "tick" when the score changes (motion backlog)
+
+**Status:** Idea, not started; polish, not a fix
+**Area:** Websites page self-audit (`src/components/home/SelfAudit.astro`,
+the `[data-bs-score]` number)
+**Added:** 2026-11-18
+
+### The idea
+
+The counter already works: ticking a symptom updates the score ("3/7") and
+the message under it. This would only add motion to the number itself, so
+each tick feels registered:
+
+- **Trigger:** checking or unchecking an item.
+- **Motion:** the score number moves up 4px as it changes and settles back,
+  over about 280ms with the Basalt ease. The "/7" stays still.
+- **Mobile:** the same.
+- **Reduced motion:** the number just changes, as it does today.
+
+### Why it's on the backlog, not in the motion pass
+
+It came up in the motion audit (2026-11-18). Mateusz pointed out that the
+counter already changes correctly, and the message under it is feedback in
+itself, so this is polish. He asked to keep it on the motion backlog rather
+than drop it.
+
+---
+
+## Basalt sand: the grain in motion (motion backlog)
+
+**Status:** Step A done (2026-11-18): the grain drifts with the scroll on
+desktop, in `basalt.css` (`bs-sand`). Waves and shapes (options B and C) not
+started
+**Area:** the grain in `src/components/home/basalt.css` (`--bs-grain`,
+`--bs-ground`, `--bs-grain-opacity`); likely a new ground component
+**Added:** 2026-11-18
+
+### The idea
+
+The flat backgrounds already carry a fine grain, like the tooth of the paper
+the charcoal drawing sits on. "Basalt sand" brings that grain to life: as you
+scroll down a page, the specks drift like wind-blown sand, gather into waves,
+and form shapes that dance and dissolve again, then settle back into still
+grain when you stop.
+
+It's the material made alive. It's also the natural partner for the "columns
+rising" motion idea: sand that gathers and hardens into stone.
+
+### Why it fits the brand
+
+- **Basalt to sand:** columns weather into sand over time, so the background
+  becomes the same stone, just at a different scale.
+- **Shapes with meaning:** the shapes the sand forms can be the brand's own:
+  hexagonal column cells (the Causeway's pattern and the logo mark), the
+  rising columns of the process section, or the slanted column profile used on
+  the portrait. The sand gathers into a hexagon field, holds for a moment, and
+  drifts apart.
+- **Scroll as the wind:** scroll speed drives the movement, so the page
+  answers the visitor instead of looping on its own.
+
+### Rules it must keep
+
+These follow from decisions already made about the grain:
+
+1. **Backgrounds only.** Never over text, images, the drawing or the signal
+   orange, the same as the static grain today.
+2. **Quiet.** It stays at the current strength (`--bs-grain-opacity`, 0.1).
+   The movement should be felt more than seen; it must never look like fog or
+   TV static.
+3. **Still by default.** With `prefers-reduced-motion`, or without JS or WebGL,
+   it's exactly today's static grain.
+4. **Cheap.** It pauses off-screen and in background tabs, never drops scrolling
+   below 60fps on a mid-range phone, and never delays the first paint (the
+   static grain shows until the motion layer is ready).
+
+### How it could be built (to decide in the motion pass)
+
+- **A. Scroll-shifted grain (cheapest).** Two grain layers move at different
+  speeds with the scroll (`animation-timeline: scroll()`), which gives a sense
+  of drift. No waves or shapes, but a good first step and pure CSS.
+- **B. Displaced grain (SVG filters).** Run the grain through
+  `feDisplacementMap` driven by scroll for wave-like warping. This risks being
+  expensive: full-screen SVG filters are recomputed on every frame. Prototype
+  before committing to it.
+- **C. One WebGL ground layer (the full idea).** A single fixed canvas draws
+  the grain as particles or a thresholded noise field moved by a flow field,
+  with the scroll position as time. Shapes come from blending in a target
+  field, such as a hexagon (Voronoi) pattern, so the sand gathers into it and
+  lets go. This is the only option that really gives "waves of sand forming
+  dancing shapes".
+  - **Catch:** sections are opaque today so they can slide over the pinned
+    hero drawing. With one shared canvas, the sections' grain layer would have
+    to come from the canvas instead. The structure needs working out before
+    building.
+
+### Open questions
+
+- **Where:** the whole page, or only the big moments (the hero sky, the space
+  around the closing CTA, the footer)? Starting with one place is lower risk.
+- **How literal the shapes are:** a recognisable hexagon field, or only a
+  suggestion of order in the noise?
+- **Scroll only, or idle too:** does it move only when scrolling, or breathe
+  very slowly at rest?
+- **Mobile:** run it at all on phones, or keep phones static?
+
+---
+
 ## Set up the 301 redirects for the retired pages
 
 **Status:** Deferred by Mateusz; to do soon after the redesign goes live
@@ -20,7 +206,7 @@ redirect to its replacement:
 | ------------------------------------ | -------------------------------- |
 | `/services/progressive-web-apps`     | `/services/web-applications#pwa` |
 | `/services/ai-agents-solutions`      | `/services/web-applications#ai`  |
-| `/services/hybrid-apps`              | `/services`                      |
+| `/services/hybrid-apps`              | `/services/mobile-apps`          |
 | `/services/chrome-extensions`        | `/services`                      |
 | `/services/websites-old`             | `/services/websites`             |
 | `/solutions` and everything under it | `/services`                      |
