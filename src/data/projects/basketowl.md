@@ -10,7 +10,7 @@ deliverables:
   - service: mobile-app
     linkLabel: Visit basketowl.com
     href: https://basketowl.com
-    image: ../../assets/images/portfolio/basketowl-mobile-app.png
+    image: ../../assets/images/portfolio/basketowl-mobile-app-uk.png
     alt: Three iPhones showing the BasketOwl receipt, dashboard and products screens
 ---
 
