@@ -1,8 +1,8 @@
 ---
 /**
  * Short enquiry form for /websites-for-accountants. Same submission path as
- * the other forms (`sendEnquiry` → /forms/contact.php) and only uses fields
- * contact.php already emails: company, existing_url, start, project_type.
+ * the other forms (`sendEnquiry` → /api/enquiry) and only uses fields
+ * worker/index.ts already emails: company, existing_url, start, project_type.
  */
 export interface Props {
   /** Offer the Christmas launch; the option is removed at `cutoff` */
@@ -13,10 +13,16 @@ export interface Props {
 const { christmas, cutoff } = Astro.props;
 ---
 
-<form class="pf" id="practice-form" action="/forms/contact.php" method="post" data-practice-form>
+<form class="pf" id="practice-form" action="/api/enquiry" method="post" data-practice-form>
   <input type="hidden" name="subject" value="Accountants website enquiry" />
   <input type="hidden" name="enquiry_type" value="Websites for accountants" />
   <input type="hidden" name="project_type" value="Accounting practice website" />
+
+  <!-- Spam trap: real people never see or fill this (see worker/index.ts) -->
+  <div hidden>
+    <label for="pf-website">Leave this empty</label>
+    <input id="pf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
 
   <div class="pf__row">
     <div class="pf__field">

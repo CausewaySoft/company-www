@@ -3,7 +3,7 @@
  *
  * The actual request lives in BasicScripts.astro as
  * `window.causewaySoftSendEnquiry` (also used by the legacy #contact-form
- * handler), which posts the form's fields to /forms/contact.php. Forms on
+ * handler), which posts the form's fields to /api/enquiry (worker/index.ts). Forms on
  * Basalt pages call it through here rather than making their own requests.
  */
 declare global {

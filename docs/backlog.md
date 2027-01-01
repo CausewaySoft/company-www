@@ -581,7 +581,7 @@ demand, trial option 2 with a monthly cap before considering 3 or 4.
 - [ ] Decide whether to offer a check at all, and which option.
 - [ ] If option 2 or 3: add a "Website check" entry point, either a small page
       or a `?type=website-check` mode on `/contact` that submits through the
-      existing `/forms/contact.php` path (don't add a second form backend).
+      existing `/api/enquiry` path (don't add a second form backend).
 - [ ] Write what the check covers and what people receive, and by when.
 - [ ] Update the Websites page CTAs to point at it.
 - [ ] Track how many checks turn into projects, to see if it pays off.
