@@ -24,8 +24,13 @@ import { bookingHref, innerNavItems, footerLinks, serviceLinks, headerCta } from
 
 import { getProjects } from '~/utils/projects';
 
-// The offer: change prices here only
-const setupPrice = 499;
+// The offer: change prices here only.
+// The launch price applies to orders placed by 31 January 2027. The site is
+// static, so the switch to the full price needs a rebuild and deploy on 1 February.
+const fullSetupPrice = 999;
+const launchSetupPrice = 499;
+const launchOffer = Date.now() < Date.parse('2027-02-01T00:00:00Z');
+const setupPrice = launchOffer ? launchSetupPrice : fullSetupPrice;
 const monthlyPrice = 39;
 
 // Swap for the Stripe Payment Link once checkout exists
@@ -34,7 +39,7 @@ const customHref = '/contact?type=project&service=website';
 
 const metadata = {
   title: `Websites for trades: £${setupPrice}, ready in one working day`,
-  description: `A five-page website for builders, renovators and trades, with a quote form. £${setupPrice} to set up, then £${monthlyPrice} a month for hosting, care and small changes.`,
+  description: `A five-page website for builders, renovators and trades, with a quote form. £${setupPrice} to set up, then £${monthlyPrice} a month from go-live for hosting, care and small changes.`,
   robots: { index: false, follow: false },
 };
 
@@ -106,7 +111,15 @@ const projects = (await getProjects({ service: 'website' })).filter((p) => p.tit
 const faqs = [
   {
     q: 'What will it cost in the first year?',
-    a: `£${setupPrice} to set up plus £${monthlyPrice} a month: £${setupPrice + monthlyPrice * 12} over the first twelve months. Your domain name is separate, and you pay the registrar for it directly.`,
+    a: `£${setupPrice} to set up plus £${monthlyPrice} a month: £${setupPrice + monthlyPrice * 12} for setup and your first twelve months. ${launchOffer ? `That’s the launch price, for orders placed by 31 January 2027. From 1 February, setup is £${fullSetupPrice}. ` : ''}Your domain name is separate, and you pay the registrar for it directly.`,
+  },
+  {
+    q: 'Is there VAT to add?',
+    a: 'No. We’re not VAT registered, so there’s no VAT to add. The price you see is the price you pay.',
+  },
+  {
+    q: 'When does the monthly fee start?',
+    a: `When your site goes live. You pay the setup fee when you order, and the first £${monthlyPrice} on the day we launch.`,
   },
   {
     q: 'What does the monthly fee pay for?',
@@ -173,20 +186,25 @@ const schema = {
               More quote requests. Less chasing<span class="thero__stop">.</span>
             </h1>
             <p class="thero__lede bs-lede">
-              A website that shows your work and gets people to ask for a quote. Send us your logo and photos, and it’s
-              ready to review in one working day.
+              Five pages that show your work and get people to ask for a quote. Ready to review one working day after we
+              have your logo, photos and details.
             </p>
           </div>
           <div class="deal">
             <p class="deal__price bs-display">£{setupPrice}</p>
-            <p class="deal__then">to set up, then <strong>£{monthlyPrice} a month</strong></p>
-            <ul class="deal__list">
-              <li>Five pages in your brand</li>
-              <li>Words drafted for you</li>
-              <li>Quote form and tap to call</li>
-              <li>Hosting and small changes</li>
-              <li>No contract</li>
-            </ul>
+            {
+              launchOffer ? (
+                <p class="deal__offer">
+                  <strong>Launch price to set up</strong>, for orders by 31 January 2027. £{fullSetupPrice} from 1
+                  February.
+                </p>
+              ) : (
+                <p class="deal__offer">to set up</p>
+              )
+            }
+            <p class="deal__then">
+              Then <strong>£{monthlyPrice} a month</strong> from go-live. No VAT to add.
+            </p>
             <a class="bs-btn deal__cta" href={orderHref}
               >Start my website <span class="bs-arrow" aria-hidden="true">→</span></a
             >
@@ -388,28 +406,26 @@ const schema = {
     font-weight: 800;
   }
 
-  .deal__then {
+  .deal__offer {
     margin-top: 8px;
     font-size: 18px;
   }
 
-  .deal__then strong {
-    color: var(--bs-ink);
-  }
-
-  .deal__list {
-    margin-top: 24px;
-  }
-
-  .deal__list li {
-    padding-block: 10px;
+  .deal__then {
+    margin-top: 16px;
+    padding-top: 16px;
     border-top: 1px solid var(--bs-rule);
     font-size: 16px;
   }
 
+  .deal__offer strong,
+  .deal__then strong {
+    color: var(--bs-ink);
+  }
+
   .deal__cta {
     width: 100%;
-    margin-top: 12px;
+    margin-top: 24px;
     justify-content: center;
   }
 
