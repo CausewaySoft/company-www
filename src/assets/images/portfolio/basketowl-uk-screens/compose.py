@@ -1,5 +1,6 @@
 """Three-phone plate: receipt (left), dashboard (centre, front), products (right).
-Usage: compose.py receipt.png dashboard.png products.png out.png
+Usage: compose.py receipt.jpg dashboard.jpg products.jpg out.png
+Screens come from the BasketOwl repo: website/public/screens/en
 """
 import sys
 from PIL import Image, ImageDraw, ImageFilter
