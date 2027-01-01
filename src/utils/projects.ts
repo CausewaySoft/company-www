@@ -45,32 +45,28 @@ export async function getProjects({ service, featured }: Options = {}): Promise<
   const entries = await getCollection(
     'project',
     ({ data }) =>
-      !data.draft &&
-      (!featured || data.featured) &&
-      (!service || data.deliverables.some((d) => d.service === service))
+      !data.draft && (!featured || data.featured) && (!service || data.deliverables.some((d) => d.service === service))
   );
 
-  return entries
-    .sort(byOrder)
-    .map((entry) => {
-      const { id, data } = entry;
-      // The deliverable for this page leads: its screenshot and its link first
-      const deliverables = service
-        ? [...data.deliverables].sort((a, b) => Number(b.service === service) - Number(a.service === service))
-        : data.deliverables;
-      const [lead] = deliverables;
+  return entries.sort(byOrder).map((entry) => {
+    const { id, data } = entry;
+    // The deliverable for this page leads: its screenshot and its link first
+    const deliverables = service
+      ? [...data.deliverables].sort((a, b) => Number(b.service === service) - Number(a.service === service))
+      : data.deliverables;
+    const [lead] = deliverables;
 
-      return {
-        slug: id,
-        title: data.title,
-        kind: data.kind,
-        description: data.description,
-        outcome: data.outcome,
-        tags: data.tags,
-        ownership: data.ownership,
-        links: deliverables.map((d) => ({ label: d.linkLabel, href: d.href })),
-        image: { src: lead.image, alt: lead.alt },
-        caseStudyHref: hasCaseStudy(entry) ? caseStudyHref(id) : undefined,
-      };
-    });
+    return {
+      slug: id,
+      title: data.title,
+      kind: data.kind,
+      description: data.description,
+      outcome: data.outcome,
+      tags: data.tags,
+      ownership: data.ownership,
+      links: deliverables.map((d) => ({ label: d.linkLabel, href: d.href })),
+      image: { src: lead.image, alt: lead.alt },
+      caseStudyHref: hasCaseStudy(entry) ? caseStudyHref(id) : undefined,
+    };
+  });
 }

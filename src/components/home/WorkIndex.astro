@@ -44,7 +44,10 @@ const {
           <li
             class:list={[
               'work__item bs-grid',
-              { 'work__item--lead': leadFullBleed && i === 0, 'work__item--flip': i % 2 === (leadFullBleed ? 0 : 1) && i > 0 },
+              {
+                'work__item--lead': leadFullBleed && i === 0,
+                'work__item--flip': i % 2 === (leadFullBleed ? 0 : 1) && i > 0,
+              },
             ]}
           >
             <figure class="work__figure">
@@ -59,7 +62,9 @@ const {
                   src={p.image.src}
                   alt={p.image.alt}
                   widths={[640, 960, 1280]}
-                  sizes={leadFullBleed && i === 0 ? '(min-width: 1320px) 1224px, 100vw' : '(min-width: 1024px) 58vw, 100vw'}
+                  sizes={
+                    leadFullBleed && i === 0 ? '(min-width: 1320px) 1224px, 100vw' : '(min-width: 1024px) 58vw, 100vw'
+                  }
                 />
               </a>
               {figStart !== undefined && (

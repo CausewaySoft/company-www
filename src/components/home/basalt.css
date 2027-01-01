@@ -85,13 +85,15 @@ html:root {
 
 /* Intentional, Looks best, like sand :D */
 html.dark {
-  --bs-grain-opacity: 0.1; 
+  --bs-grain-opacity: 0.1;
 }
 
 /* The page itself (sections without their own background show through) */
 html:root body {
   background-image: linear-gradient(var(--bs-grain-veil), var(--bs-grain-veil)), var(--bs-grain);
-  background-size: auto, 240px 240px;
+  background-size:
+    auto,
+    240px 240px;
 }
 
 /* Basalt sand, step A (docs/backlog.md, Mateusz's concept): the grain in

@@ -27,7 +27,7 @@ decisions are in `docs/motion-plan.md`.
 
 These are not agreed yet; each needs trying in a real browser.
 
-1. **Direction-aware:** going *back* (browser back, or a link to a parent page)
+1. **Direction-aware:** going _back_ (browser back, or a link to a parent page)
    sinks the stones in the opposite order, so forward and back feel different.
 2. **A different skyline each time:** shuffle the group order per page change
    (from a fixed set, so it never looks random-noisy), so repeat visits don't
