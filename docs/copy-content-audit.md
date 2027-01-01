@@ -28,7 +28,7 @@ Rules that follow from it, used in this pass:
 1. **Specifics, not adjectives.** "Replies within one business day" works; "Creative" could describe anyone.
 2. **Each idea once per page.** No repeated "properly", no "working product" twice in one section.
 3. **One thought per line in display copy.** Sentences are set as lines, with each sentence on its own line, not broken mid-phrase. Lines are set in CSS, not with `<br>`.
-4. **"We" for the studio and how the work is done; "I" / Mateusz where it's personal** (the founder section, Contact, the planner). The planner's "We'll work it out together" is the inclusive *you and me*, so it stays.
+4. **"We" for the studio and how the work is done; "I" / Mateusz where it's personal** (the founder section, Contact, the planner). The planner's "We'll work it out together" is the inclusive _you and me_, so it stays.
 5. **One spelling per term:** "web apps" in casual copy, "web applications" in formal names, never "web-apps". Headings and page titles in sentence case.
 6. **No emoji, no hype words, no unverified claims.**
 
@@ -42,35 +42,35 @@ Rules that follow from it, used in this pass:
 
 **Facts still to confirm.** Where a change depended on these, it was made in the conservative direction: a claim was removed or kept, never added.
 
-| # | Question | What was done meanwhile |
-|---|---|---|
-| 1 | Is CausewaySoft one person, or a studio with occasional collaborators? | The existing "we" / "I" split is kept. The Services hero now says "One engineer.", which repeats the claim the page already made in its meta line ("Two services, one engineer"). |
-| 2 | Is Causeway Renovations an external client? | No change to how it's framed. |
-| 3 | What exactly do the "AI-powered business interactions" do? | The description is unchanged; it needs your detail. |
-| 4 | Any measurable result for either project? | The label "Outcome" became "Built for" until there are real results. |
-| 5 | Do you offer native mobile apps? | "Mobile apps" was removed from the Home title and default description, because no service page offers them. Add it back if you do. |
+| #   | Question                                                               | What was done meanwhile                                                                                                                                                               |
+| --- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Is CausewaySoft one person, or a studio with occasional collaborators? | The existing "we" / "I" split is kept. The Services hero now says "One engineer.", which repeats the claim the page already made in its meta line ("Two services, one engineer").     |
+| 2   | Is Causeway Renovations an external client?                            | No change to how it's framed.                                                                                                                                                         |
+| 3   | What exactly do the "AI-powered business interactions" do?             | The description is unchanged; it needs your detail.                                                                                                                                   |
+| 4   | Any measurable result for either project?                              | The label "Outcome" became "Built for" until there are real results.                                                                                                                  |
+| 5   | Do you offer native mobile apps?                                       | "Mobile apps" was removed from the Home title and default description, because no service page offered them. Answered Dec 2026: yes, they are now the third service and back in both. |
 
 ---
 
 ## 4. What changed
 
-| ID | Where | Before | After | Commit |
-|---|---|---|---|---|
-| H1 | Home hero intro | "Custom engineered. Creative. Built to last. / We build websites and web-apps. / Welcome to CausewaySoft!" | "Column by column. Precisely fitted. Built to last. / Websites that win business. Web apps that run it. / One engineer. No middlemen." | `7ad7f43` |
-| H2 | Home typed words | Web-Sites, Web-Apps, Giant, Dreams | Websites, Web apps, Products, **Yours** ("Yours… built like the Giant's Causeway.") | `b3834a4` |
-| H3 | Home hero meta | "…Belfast, NI." / "Giant apps for giant visionaries" | "…Belfast, NI" / "Websites & web applications" (the tagline stays in the footer only) | `b78219f` |
-| H4 | Home services intro | "We build websites and web-apps. Precisely engineered and to create an experience." | "No long menu of services. Two, each done in depth, from first sketch to launch." | `bafd985` |
-| — | Titles and descriptions | Home: "Web App and Mobile App Development Agency…"; no Home description; default description starting with 🚀 | Home: "CausewaySoft: websites & web applications in Belfast", plus its own description; a new default description; Websites: "Business websites in Belfast, built to convert" | `1712cfa` |
-| — | CTAs and case | "Book a free discovery call"; "Web Applications & Custom Software" (title case) | "Book a free 30-minute call" (as Contact already said, same link); sentence case | `f200b54` |
-| H6 | Home founder | Long quote that repeated "working directly"; "7+ years" said twice; "Business-first thinking…" | A shorter quote; the paragraph no longer repeats the facts; Approach: "Plain answers, proven technology, software you can keep building on" | `c4329d4` |
-| H7 | Home process | The intro repeated "working product"; generic steps | The intro starts "A detailed spec or just a problem to solve."; concrete steps (price in writing, sign-off before the build, working software early) | `c4329d4` |
-| S1 | Services hero | "Websites and software, built properly." | "Two services. / One engineer.", with a new intro saying who each service is for | `3381b88` |
-| W1 | Websites outcomes | "We turn underperforming websites into business assets." | "Five jobs every business website should do." | `3381b88` |
-| W2 | Websites offers | "What we can do for your website." | "Fix it, build it, or make it do more." | `3381b88` |
-| H5 | Work facts | Outcome: "Website built for AI-agent interactions." / "Fully functional with no internet connection." | Built for: "AI agents as well as human visitors." / "Full use with no internet connection." | `d5d7e17` |
-| C1 | Contact phone | "+447548003345" | "+44 7548 003345" (the `tel:` link is unchanged) | `d5d7e17` |
+| ID  | Where                   | Before                                                                                                        | After                                                                                                                                                                         | Commit    |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| H1  | Home hero intro         | "Custom engineered. Creative. Built to last. / We build websites and web-apps. / Welcome to CausewaySoft!"    | "Column by column. Precisely fitted. Built to last. / Websites that win business. Web apps that run it. / One engineer. No middlemen."                                        | `7ad7f43` |
+| H2  | Home typed words        | Web-Sites, Web-Apps, Giant, Dreams                                                                            | Websites, Web apps, Products, **Yours** ("Yours… built like the Giant's Causeway.")                                                                                           | `b3834a4` |
+| H3  | Home hero meta          | "…Belfast, NI." / "Giant apps for giant visionaries"                                                          | "…Belfast, NI" / "Websites & web applications" (the tagline stays in the footer only)                                                                                         | `b78219f` |
+| H4  | Home services intro     | "We build websites and web-apps. Precisely engineered and to create an experience."                           | "No long menu of services. Two, each done in depth, from first sketch to launch."                                                                                             | `bafd985` |
+| —   | Titles and descriptions | Home: "Web App and Mobile App Development Agency…"; no Home description; default description starting with 🚀 | Home: "CausewaySoft: websites & web applications in Belfast", plus its own description; a new default description; Websites: "Business websites in Belfast, built to convert" | `1712cfa` |
+| —   | CTAs and case           | "Book a free discovery call"; "Web Applications & Custom Software" (title case)                               | "Book a free 30-minute call" (as Contact already said, same link); sentence case                                                                                              | `f200b54` |
+| H6  | Home founder            | Long quote that repeated "working directly"; "7+ years" said twice; "Business-first thinking…"                | A shorter quote; the paragraph no longer repeats the facts; Approach: "Plain answers, proven technology, software you can keep building on"                                   | `c4329d4` |
+| H7  | Home process            | The intro repeated "working product"; generic steps                                                           | The intro starts "A detailed spec or just a problem to solve."; concrete steps (price in writing, sign-off before the build, working software early)                          | `c4329d4` |
+| S1  | Services hero           | "Websites and software, built properly."                                                                      | "Two services. / One engineer.", with a new intro saying who each service is for                                                                                              | `3381b88` |
+| W1  | Websites outcomes       | "We turn underperforming websites into business assets."                                                      | "Five jobs every business website should do."                                                                                                                                 | `3381b88` |
+| W2  | Websites offers         | "What we can do for your website."                                                                            | "Fix it, build it, or make it do more."                                                                                                                                       | `3381b88` |
+| H5  | Work facts              | Outcome: "Website built for AI-agent interactions." / "Fully functional with no internet connection."         | Built for: "AI agents as well as human visitors." / "Full use with no internet connection."                                                                                   | `d5d7e17` |
+| C1  | Contact phone           | "+447548003345"                                                                                               | "+44 7548 003345" (the `tel:` link is unchanged)                                                                                                                              | `d5d7e17` |
 
-**Withdrawn after checking:** the "we vs I mix" in the planner (part of C1). The planner is consistently first person, and its one "we" means *you and me*.
+**Withdrawn after checking:** the "we vs I mix" in the planner (part of C1). The planner is consistently first person, and its one "we" means _you and me_.
 
 ---
 
@@ -79,7 +79,7 @@ Rules that follow from it, used in this pass:
 Mateusz's decisions, suggestions and contributions in this copy pass, in order.
 
 1. **Kept the purpose of the "how" line (his insight).** My first proposal replaced "Custom engineered. Creative. Built to last." entirely. Mateusz pointed out that the line answers the question the headline raises: "built like the Giant's Causeway… how exactly?" So it should stay, refined. The final structure of the hero intro (how it's built → what we build → who builds it) follows from his note.
-2. **Set the voice brief:** *short, confident, punchy, gritty.* Everything in this pass was written to it.
+2. **Set the voice brief:** _short, confident, punchy, gritty._ Everything in this pass was written to it.
 3. **Proposed the second line's place.** He suggested my long sentence ("Websites that win you business and web applications that run it…") should replace "We build websites and web-apps." as the next line, cut down to his style. That became "Websites that win business. Web apps that run it."
 4. **Chose "Column by column. Precisely fitted. Built to last."** out of three options.
 5. **Proposed a bookended variant:** "Column by column. Precisely fitted. Built to last. Column by column." I advised against it, for two reasons: "Built to last" is the strongest ending, and at 67 characters the line can't fit on one line in the hero on desktop. We kept the three-beat version. The repetition idea is noted as worth trying in motion or the closing section.

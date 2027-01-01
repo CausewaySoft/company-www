@@ -21,6 +21,7 @@ import ColumnSteps from '~/components/home/ColumnSteps.astro';
 import ClosingCta from '~/components/home/ClosingCta.astro';
 import FaqList from '~/components/home/FaqList.astro';
 import OfferRows from '~/components/home/OfferRows.astro';
+import StandardsTable from '~/components/home/StandardsTable.astro';
 import {
   bookingHref,
   reviewCallHref,
@@ -30,6 +31,7 @@ import {
   headerCta,
 } from '~/components/home/nav';
 
+import { getProjects } from '~/utils/projects';
 import portfolioImg_Renovations from '~/assets/images/portfolio/causewayrenovations-website-laptop-iphone.png';
 
 export const metadata = {
@@ -116,21 +118,7 @@ const offers = [
   },
 ];
 
-const projects = [
-  {
-    title: 'Causeway Renovations',
-    kind: 'Business website',
-    description: 'A modern website for a house renovation company, with AI-powered business interactions.',
-    outcome: 'AI agents as well as human visitors.',
-    tags: ['Business website', 'Lead generation', 'AI-agentic'],
-    href: 'https://causewayrenovations.co.uk',
-    linkLabel: 'Visit the site',
-    image: {
-      src: portfolioImg_Renovations,
-      alt: 'The Causeway Renovations website on an iPhone and a MacBook',
-    },
-  },
-];
+const projects = await getProjects({ service: 'website' });
 
 // The three kinds of website (sections with anchors, see the restructure plan).
 // Business websites absorbs the old "Who it's for" audiences.
@@ -206,6 +194,147 @@ const reasons = [
     title: 'One person who sees the whole picture',
     description:
       'No translating your requirements between a designer, a developer, an SEO agency and an automation specialist. We handle the whole thing.',
+  },
+];
+
+// The production standard: what every website we launch must meet.
+// Only list what we actually do on every project.
+const standards = [
+  {
+    title: 'Speed',
+    items: [
+      {
+        name: '100/100 Lighthouse, guaranteed',
+        detail:
+          'Top marks for Performance, Accessibility, Best Practices and SEO. If a page we built scores lower at launch, we fix it at our cost.',
+        check: 'Lighthouse audits, mobile and desktop, every page template',
+        highlight: true,
+      },
+      {
+        name: 'Passes Core Web Vitals',
+        detail:
+          'Google’s real-user speed tests: the main content loads in under 2.5 seconds, taps respond instantly and nothing jumps around while loading.',
+        check: 'PageSpeed Insights and Search Console field data',
+      },
+      {
+        name: 'Fast on old, slow devices',
+        detail:
+          'Not just on our laptops. Your site stays quick on a five-year-old budget phone with a weak signal, which is how many of your customers browse.',
+        check: 'Throttled CPU and slow 4G profiles, real low-end Android',
+      },
+      {
+        name: 'Optimised images',
+        detail:
+          'Modern formats (AVIF and WebP), sized for each screen and loaded only when needed, so photos look sharp without slowing the page.',
+        check: 'Build-time image pipeline, network audit',
+      },
+    ],
+  },
+  {
+    title: 'Search & discovery',
+    items: [
+      {
+        name: 'SEO-optimised from the code up',
+        detail:
+          'Clean URLs, page titles and descriptions, a proper heading structure, canonical tags, an XML sitemap and robots.txt, all in place before launch.',
+        check: 'Lighthouse SEO, crawl of every page',
+        highlight: true,
+      },
+      {
+        name: 'Google Search Console & Bing Webmaster Tools',
+        detail:
+          'Set up, verified and your sitemap submitted, then monitored for crawl errors, indexing problems and search performance.',
+        check: 'Index coverage and error reports, reviewed monthly on maintenance plans',
+        highlight: true,
+      },
+      {
+        name: 'Structured data',
+        detail:
+          'Schema markup that tells search engines and AI assistants exactly who you are, what you offer and where, so they can show and recommend you.',
+        check: 'Google Rich Results Test, Schema.org validator',
+      },
+      {
+        name: 'Ready for AI search',
+        detail:
+          'Clear, well-structured content that tools like ChatGPT, Gemini and Perplexity can read, understand and cite.',
+        check: 'Machine-readable page audit',
+      },
+      {
+        name: 'Rankings kept when you move',
+        detail:
+          'Replacing an old site? Every old address redirects to its new page, so you keep the search traffic you’ve already earned.',
+        check: 'Old-to-new URL map, redirect test before go-live',
+      },
+    ],
+  },
+  {
+    title: 'Every device, every screen',
+    items: [
+      {
+        name: 'Mobile-first',
+        detail:
+          'Designed for the phone first, where most of your visitors are, then scaled up. Buttons are easy to tap and phone numbers are one tap to call.',
+        check: 'Real iPhone and Android devices',
+        highlight: true,
+      },
+      {
+        name: 'From 320px phones to 4K and 8K screens',
+        detail:
+          'Layouts that hold together on the smallest phone and the largest monitor: no stretched lines of text, no blurry images, no awkward gaps.',
+        check: 'Screen sizes from 320px up to 4K and 8K',
+        highlight: true,
+      },
+      {
+        name: 'Works in every modern browser',
+        detail: 'Chrome, Safari, Firefox and Edge, on Windows, Mac, iOS and Android.',
+        check: 'Cross-browser testing before launch',
+      },
+    ],
+  },
+  {
+    title: 'Accessible & secure',
+    items: [
+      {
+        name: 'Accessible to everyone (WCAG 2.2 AA)',
+        detail:
+          'Readable contrast, full keyboard navigation, screen-reader support and reduced motion for people who need it. Better for every visitor, and for search.',
+        check: 'Automated audits plus keyboard and screen-reader testing',
+      },
+      {
+        name: 'Secure by default',
+        detail:
+          'HTTPS everywhere, modern security headers and spam-protected forms. No pile of plugins waiting for the next security patch.',
+        check: 'Security header scan, SSL check',
+      },
+      {
+        name: 'Privacy-friendly and UK GDPR-ready',
+        detail:
+          'Cookie consent that follows the rules, a clear privacy policy, and analytics that respect your visitors.',
+        check: 'Cookie and tracking audit',
+      },
+    ],
+  },
+  {
+    title: 'Launch & beyond',
+    items: [
+      {
+        name: 'Enquiries you can measure',
+        detail:
+          'Analytics and conversion tracking on the things that matter: calls, form enquiries, bookings and sales.',
+        check: 'Test conversions recorded before launch',
+      },
+      {
+        name: 'Maintained and monitored',
+        detail:
+          'Uptime monitoring, backups, updates and regular checks on speed and search health, so the site stays as good as on launch day.',
+        check: 'Uptime alerts, monthly health check on maintenance plans',
+      },
+      {
+        name: 'You own it',
+        detail: 'Your domain, your content and your code. No lock-in, and everything handed over if you ever move on.',
+        check: 'Access and ownership handed over at launch',
+      },
+    ],
   },
 ];
 
@@ -297,13 +426,11 @@ const faqs = [
         </div>
 
         <div class="after" id="outcomes" aria-labelledby="outcomes-title" role="group">
-          <h3 id="outcomes-title" class="after__title bs-display" data-reveal>
-            Five jobs every business website should do.
-          </h3>
+          <h3 id="outcomes-title" class="after__title bs-display">Five jobs every business website should do.</h3>
           <ol class="after__list">
             {
               outcomes.map((o, i) => (
-                <li class="after__item" data-reveal>
+                <li class="after__item">
                   <span class="bs-mono after__num">{String(i + 1).padStart(2, '0')}</span>
                   <h4 class="after__name bs-display">{o.title}</h4>
                   <p class="after__desc">{o.description}</p>
@@ -329,7 +456,7 @@ const faqs = [
         <ol class="offers section-body">
           {
             offers.map((o, i) => (
-              <li class:list={['offer', { 'offer--featured': o.featured }]} data-reveal>
+              <li class:list={['offer', { 'offer--featured': o.featured }]}>
                 <p class="bs-mono offer__label">
                   <span class="offer__num">{String(i + 1).padStart(2, '0')}</span> — {o.key}
                 </p>
@@ -368,6 +495,11 @@ const faqs = [
         <div class="section-body">
           <OfferRows items={kinds} />
         </div>
+        <p class="moving">
+          <span class="bs-mono">Already on WordPress or Wix?</span>
+          We can move your content, links and mailing list to a new site.
+          <a href="/services/website-migration">See how a migration works <span aria-hidden="true">→</span></a>
+        </p>
       </div>
     </section>
 
@@ -394,21 +526,24 @@ const faqs = [
     <!-- 06 Why us: one full-width statement instead of another section opener -->
     <section class="bs-section bs-section--tight" id="why" aria-labelledby="why-title">
       <div class="bs-wrap">
-        <div class="statement" data-reveal>
-          <p class="bs-mono statement__label">
-            <span class="statement__index">06</span> <span aria-hidden="true">—</span> Why build with us
+        <div class="statement" data-reveal data-stone>
+          <p class="bs-mono statement__label bs-stone-fade" style="--fd: 120ms">
+            <span class="statement__index">06</span>
+            <span aria-hidden="true">—</span> Why build with us
           </p>
           <h2 id="why-title" class="statement__line bs-display">
-            We’re software engineers, not just website builders<span class="whero__stop">.</span>
+            <span class="bs-stone-line"
+              ><span>We’re software engineers, not just website builders<span class="whero__stop">.</span></span></span
+            >
           </h2>
-          <p class="statement__sub">
+          <p class="statement__sub bs-stone-fade">
             When off-the-shelf solutions aren’t enough, we build exactly what your business needs.
           </p>
         </div>
         <ul class="quad section-body">
           {
             reasons.map((r, i) => (
-              <li class="quad__item" data-reveal>
+              <li class="quad__item">
                 <span class="bs-mono quad__num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 class="quad__title bs-display">{r.title}</h3>
                 <p class="quad__desc">{r.description}</p>
@@ -419,12 +554,29 @@ const faqs = [
       </div>
     </section>
 
-    <!-- 07 FAQs -->
+    <!-- 07 The standard: the production checklist every site must pass -->
+    <section class="bs-section" id="standard" aria-labelledby="standard-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="standard-title"
+          index="07"
+          label="The standard"
+          title="What every website we launch must pass."
+          lede="Our checklist for a production-ready website. Nothing goes live until it meets every line. Use it to judge any website, including ours."
+          size="feature"
+        />
+        <div class="section-body">
+          <StandardsTable groups={standards} caption="The standards every website we launch must meet" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 FAQs -->
     <section class="bs-section bs-section--tight" id="faq" aria-labelledby="faq-title">
       <div class="bs-wrap">
         <SectionHead
           id="faq-title"
-          index="07"
+          index="08"
           label="Questions"
           title="The things people ask first."
           lede="Price, timing and what happens after launch. Anything else, just ask."
@@ -435,7 +587,7 @@ const faqs = [
       </div>
     </section>
 
-    <ClosingCta bookingHref={bookingHref} index="08" projectHref={projectHref} />
+    <ClosingCta bookingHref={bookingHref} index="09" projectHref={projectHref} />
   </div>
 
   <BasaltFooter slot="footer" links={footerLinks} services={serviceLinks} />
@@ -444,6 +596,24 @@ const faqs = [
 <style>
   .section-body {
     margin-top: clamp(48px, 7vw, 96px);
+  }
+
+  /* Pointer to the migration page, under the kinds of website */
+  .moving {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .moving a {
+    color: var(--bs-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--bs-signal);
+    text-underline-offset: 0.3em;
   }
 
   /* Hero */
@@ -518,7 +688,7 @@ const faqs = [
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 0.35em;
-    transition: text-decoration-color 0.2s var(--bs-ease);
+    transition: text-decoration-color var(--bs-dur-quick) var(--bs-ease);
   }
 
   .whero__caption a:hover {

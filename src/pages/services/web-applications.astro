@@ -1,6 +1,6 @@
 ---
 /**
- * Web Applications & Custom Software: Basalt redesign.
+ * Web Applications: Basalt redesign.
  * Plan: docs/services-restructure-plan.md (phase 1)
  *
  * Speaks to two audiences with equal weight: entrepreneurs building a
@@ -24,10 +24,10 @@ import FaqList from '~/components/home/FaqList.astro';
 import OfferRows from '~/components/home/OfferRows.astro';
 import { bookingHref, innerNavItems, footerLinks, serviceLinks, headerCta } from '~/components/home/nav';
 
-import portfolioImg_BibleQuest from '~/assets/images/portfolio/biblequest-pwa-app.png';
+import { getProjects } from '~/utils/projects';
 
 const metadata = {
-  title: 'Web applications & custom software',
+  title: 'Web applications',
   description:
     'Build a digital product or improve how your business operates: business applications, SaaS and MVPs, progressive web apps, AI features and automation, from an independent studio in Belfast.',
 };
@@ -109,19 +109,7 @@ const offers = [
   },
 ];
 
-const projects = [
-  {
-    title: 'BibleQuest',
-    kind: 'Progressive web app',
-    description:
-      'Offline-first progressive web app for exploring Scripture, memorising Bible verses and tracking learning progress.',
-    outcome: 'Full use with no internet connection.',
-    tags: ['PWA', 'Desktop', 'Mobile', 'Offline-first'],
-    href: 'https://biblequest.causewaysoft.com/',
-    linkLabel: 'Open the app',
-    image: { src: portfolioImg_BibleQuest, alt: 'Three iPhones showing the BibleQuest app' },
-  },
-];
+const projects = await getProjects({ service: 'web-application' });
 
 const principles = [
   {
@@ -179,7 +167,7 @@ const faqs = [
   },
   {
     q: 'Do I need a native app from the app stores?',
-    a: 'Often not. A progressive web app installs on phones, works offline and can send notifications, with one codebase for every device and no app store fees. If you genuinely need native features, we’ll tell you.',
+    a: 'Often not. A progressive web app installs on phones, works offline and can send notifications, with one codebase for every device and no app store fees. If you genuinely need a native app, we’ll tell you, and we build those too.',
   },
   {
     q: 'Can you connect it to the tools we already use?',
@@ -204,7 +192,7 @@ const faqs = [
     <section class="ahero" aria-labelledby="apps-title">
       <div class="bs-wrap">
         <div class="ahero__meta bs-mono">
-          <p>Web applications & custom software</p>
+          <p>Web applications</p>
           <p>Belfast, Northern Ireland</p>
         </div>
         <h1 id="apps-title" class="ahero__title bs-display">
@@ -238,7 +226,7 @@ const faqs = [
         <ul class="routes section-body">
           {
             routes.map((r) => (
-              <li class="route" data-reveal>
+              <li class="route">
                 <p class="bs-mono route__label">{r.label}</p>
                 <h3 class="route__title bs-display">{r.title}</h3>
                 <p class="route__desc">{r.description}</p>
@@ -293,7 +281,7 @@ const faqs = [
         <ul class="quad section-body">
           {
             principles.map((p, i) => (
-              <li class="quad__item" data-reveal>
+              <li class="quad__item">
                 <span class="bs-mono quad__num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 class="quad__title bs-display">{p.title}</h3>
                 <p class="quad__desc">{p.description}</p>
@@ -327,6 +315,9 @@ const faqs = [
         <div class="section-body">
           <FaqList items={faqs} />
         </div>
+        <a class="bs-link faq-link" href="/services/mobile-apps">
+          Need an app in the stores? See mobile apps <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
@@ -440,7 +431,7 @@ const faqs = [
     padding-block: 10px;
     font-size: 15px;
     color: var(--bs-ink);
-    transition: color 0.2s var(--bs-ease);
+    transition: color var(--bs-dur-quick) var(--bs-ease);
   }
 
   .route__links a:hover {
@@ -452,6 +443,11 @@ const faqs = [
     margin-top: auto;
     padding-top: 12px;
     align-self: flex-start;
+  }
+
+  .faq-link {
+    display: inline-block;
+    margin-top: 32px;
   }
 
   /* Principles */

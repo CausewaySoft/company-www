@@ -20,31 +20,37 @@ import Founder from '~/components/home/Founder.astro';
 import ClosingCta from '~/components/home/ClosingCta.astro';
 import { serviceLinks, headerCta, contactNavItem } from '~/components/home/nav';
 
-import portfolioImg_BibleQuest from '~/assets/images/portfolio/biblequest-pwa-app.png';
-import portfolioImg_Renovations from '~/assets/images/portfolio/causewayrenovations-website-laptop-iphone.png';
+import { getProjects } from '~/utils/projects';
 
 const metadata = {
-  title: 'CausewaySoft: websites & web applications in Belfast',
+  title: 'CausewaySoft: websites, web & mobile apps in Belfast',
   description:
-    'An independent software studio in Belfast. Fast, persuasive websites and custom web applications, designed and built by the engineer you talk to.',
+    'An independent software studio in Belfast. Fast, persuasive websites, custom web applications and mobile apps, designed and built by the engineer you talk to.',
   ignoreTitleTemplate: true,
 };
 
-// The two services (see docs/services-restructure-plan.md)
+// The three services (see docs/services-restructure-plan.md)
 const services = [
   {
     title: 'Websites',
     description:
       'Turn more visitors into enquiries and customers with a fast, persuasive website built to grow your business.',
     href: '/services/websites',
-    sections: ['Business websites', 'E-commerce', 'AI-enhanced websites'],
+    sections: ['Business websites', 'E-commerce', 'AI-enhanced websites', 'Migration'],
   },
   {
-    title: 'Web applications & custom software',
+    title: 'Web applications',
     description:
       'Build a digital product, or improve how your business operates with software built around the way it actually works.',
     href: '/services/web-applications',
     sections: ['Business applications', 'SaaS & MVPs', 'PWAs', 'AI features', 'Automation'],
+  },
+  {
+    title: 'Mobile apps',
+    description:
+      'Put your product on people’s phones with an iOS and Android app that’s quick to open and works without a signal.',
+    href: '/services/mobile-apps',
+    sections: ['iOS & Android', 'Offline-first', 'Widgets & device features', 'App store launch'],
   },
 ];
 
@@ -64,33 +70,8 @@ const footerLinks = [
   { text: 'Terms', href: '/terms' },
 ];
 
-// Client work first: the most relevant proof for most buyers
-const projects = [
-  {
-    title: 'Causeway Renovations',
-    kind: 'Business website',
-    description: 'A modern website for a house renovation company, with AI-powered business interactions.',
-    outcome: 'AI agents as well as human visitors.',
-    tags: ['Business website', 'Lead generation', 'AI-agentic'],
-    href: 'https://causewayrenovations.co.uk',
-    linkLabel: 'Visit the site',
-    image: {
-      src: portfolioImg_Renovations,
-      alt: 'The Causeway Renovations website on an iPhone and a MacBook',
-    },
-  },
-  {
-    title: 'BibleQuest',
-    kind: 'Progressive web app',
-    description:
-      'Offline-first progressive web app for exploring Scripture, memorising Bible verses and tracking learning progress.',
-    outcome: 'Full use with no internet connection.',
-    tags: ['PWA', 'Desktop', 'Mobile', 'Offline-first'],
-    href: 'https://biblequest.causewaysoft.com/',
-    linkLabel: 'Open the app',
-    image: { src: portfolioImg_BibleQuest, alt: 'Three iPhones showing the BibleQuest app' },
-  },
-];
+// Featured projects, in each entry's order (src/data/projects)
+const projects = await getProjects({ featured: true });
 
 const steps = [
   {
@@ -121,7 +102,7 @@ const founder = {
   quote:
     'I started CausewaySoft to do the work I enjoy most: designing and building useful software with the people it’s for, from first idea to launch.',
   body: [
-    'I help businesses turn ideas into reliable websites, web applications and digital products. You work directly with the engineer designing and building yours, with no account managers in between.',
+    'I help businesses turn ideas into reliable websites, web applications, mobile apps and digital products. You work directly with the engineer designing and building yours, with no account managers in between.',
   ],
   facts: [
     { label: 'Education', value: 'MEng Computer Science, Queen’s University Belfast' },
@@ -138,46 +119,9 @@ const founder = {
     <HomeHero services={services.map(({ title, href }) => ({ title, href }))} />
     <ServiceIndex services={services} />
     <WorkIndex projects={projects} headSize="feature" figStart={2} leadFullBleed />
-    <Founder {...founder} fig="04" />
+    <Founder {...founder} fig={String(2 + projects.length).padStart(2, '0')} />
     <ColumnSteps steps={steps} tight />
     <ClosingCta bookingHref={bookingHref} />
   </div>
   <BasaltFooter slot="footer" links={footerLinks} />
 </Layout>
-
-<script>
-  // Progressive reveal: content is visible by default. Anything already on
-  // screen is marked revealed *before* .bs-js is added, so nothing above the
-  // fold is ever hidden.
-  function initReveal() {
-    const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');
-    if (!els.length) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-in'));
-      return;
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -12% 0px' }
-    );
-
-    els.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
-      else io.observe(el);
-    });
-
-    document.documentElement.classList.add('bs-js');
-  }
-
-  document.addEventListener('astro:page-load', initReveal);
-</script>

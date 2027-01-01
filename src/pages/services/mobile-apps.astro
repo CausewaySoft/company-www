@@ -1,0 +1,470 @@
+---
+/**
+ * Mobile Apps: the third service (Dec 2026).
+ * Plan: docs/services-restructure-plan.md
+ *
+ * Same structure as the web applications page. Two routes (Expo for both
+ * platforms, or fully native), then the offers as anchored sections, with
+ * BasketOwl and Sola Mood as proof.
+ */
+import Layout from '~/layouts/PageLayout.astro';
+
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '~/components/home/basalt.css';
+
+import BasaltHeader from '~/components/home/BasaltHeader.astro';
+import BasaltFooter from '~/components/home/BasaltFooter.astro';
+import SectionHead from '~/components/home/SectionHead.astro';
+import WorkIndex from '~/components/home/WorkIndex.astro';
+import ColumnSteps from '~/components/home/ColumnSteps.astro';
+import ClosingCta from '~/components/home/ClosingCta.astro';
+import FaqList from '~/components/home/FaqList.astro';
+import OfferRows from '~/components/home/OfferRows.astro';
+import { bookingHref, innerNavItems, footerLinks, serviceLinks, headerCta } from '~/components/home/nav';
+
+import { getProjects } from '~/utils/projects';
+
+const metadata = {
+  title: 'Mobile apps for iOS & Android',
+  description:
+    'iOS and Android apps from an independent studio in Belfast: cross-platform with Expo or fully native, offline-first, and taken all the way to the App Store and Google Play.',
+};
+
+// Wizard link, with "Mobile app" preselected
+const projectHref = '/contact?type=project&service=mobile-app';
+
+const routes = [
+  {
+    label: 'For most apps',
+    title: 'One codebase, both platforms',
+    description:
+      'Built with React Native and Expo, one app runs on iPhone and Android. You pay for most features once, and both platforms get them together. Where the phone’s own technology does it better, we add a native module.',
+    points: ['iOS and Android together', 'Native modules where they count', 'One codebase to maintain'],
+  },
+  {
+    label: 'For apps that lean on the platform',
+    title: 'Fully native',
+    description:
+      'Built specifically for iOS or Android with the platform’s own tools. The right choice when the app depends on deep system features, or when you only need one platform.',
+    points: ['Direct access to system features', 'The platform’s own look and feel', 'One platform at a time'],
+  },
+];
+
+const offers = [
+  {
+    id: 'ios-android',
+    title: 'iOS & Android apps',
+    audience: 'New products',
+    description:
+      'From an idea to an app in people’s hands. We start with the one thing it has to do well, build that first, and let you try it on your own phone while it takes shape.',
+    examples: ['iPhone & iPad', 'Android', 'First versions', 'Customer apps', 'Team apps'],
+    proof: { text: 'See the apps we’ve built', href: '#work' },
+  },
+  {
+    id: 'offline-sync',
+    title: 'Offline-first & sync',
+    audience: 'Works anywhere',
+    description:
+      'Phones lose signal, and a good app shouldn’t notice. Data lives on the device, so the app opens fast and works without a connection, then syncs across devices when it’s back.',
+    examples: ['On-device storage', 'Sync across devices', 'User accounts', 'End-to-end encryption'],
+  },
+  {
+    id: 'device-features',
+    title: 'Widgets & device features',
+    audience: 'More than a website',
+    description:
+      'The things a phone does that a browser can’t, or can’t do as well: reading a document with the camera, a widget on the home screen, a notification at the right moment.',
+    examples: ['Home-screen widgets', 'Camera & scanning', 'On-device text recognition', 'Notifications'],
+  },
+  {
+    id: 'store-launch',
+    title: 'App store launch',
+    audience: 'From build to download',
+    description:
+      'Getting into the stores is a job of its own. We prepare the listings, screenshots and privacy details, submit the app, and deal with the review questions. The store accounts stay in your name.',
+    examples: ['App Store', 'Google Play', 'Test versions', 'Store listings', 'Updates'],
+  },
+];
+
+const projects = await getProjects({ service: 'mobile-app' });
+
+const choices = [
+  {
+    title: 'Choose an app for daily use',
+    description: 'People will open it often, and a place on the home screen, widgets or notifications bring them back.',
+  },
+  {
+    title: 'Choose an app for the hardware',
+    description: 'It depends on the camera, on-device processing, background work or other features of the phone.',
+  },
+  {
+    title: 'Choose a web app for reach',
+    description: 'People need it straight from a link, on any device, with nothing to download first.',
+  },
+  {
+    title: 'Choose a web app for desk work',
+    description: 'It’s mostly used on a computer, such as a dashboard, a portal or an internal tool.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Discover',
+    description: 'We learn who the app is for and what it has to do, and check that an app is the right answer.',
+  },
+  {
+    title: 'Plan',
+    description: 'We scope the first version and choose Expo or native, with a written timeline and price.',
+  },
+  {
+    title: 'Design & build',
+    description: 'You get test versions on your own phone early, and review them with us as the app grows.',
+  },
+  {
+    title: 'Test & submit',
+    description: 'We test on real devices, prepare the store listings and take the app through review.',
+  },
+  {
+    title: 'Improve',
+    description: 'We keep up with new iOS and Android versions, and add features based on how people use it.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How much does a mobile app cost?',
+    a: 'It depends on what it needs to do, and whether it needs a server behind it. We scope a focused first version and price it in writing before any work begins, so you know the cost up front.',
+  },
+  {
+    q: 'Do I need an app, or would a web app do?',
+    a: 'If people will use it often, or it relies on the phone’s own features, an app is usually worth it. If they need it occasionally or straight from a link, a web app is simpler and costs less to run. We’ll tell you which one fits, even if it’s the smaller project.',
+  },
+  {
+    q: 'Expo or fully native?',
+    a: 'For most apps, Expo: one codebase covers iPhone and Android, and it can still use native code where needed. Fully native makes sense when the app depends heavily on one platform’s features.',
+  },
+  {
+    q: 'Will it work without an internet connection?',
+    a: 'It can. We design for offline from the start when the app needs it, because it’s much harder to add later. Data is stored on the phone and syncs when there’s a connection.',
+  },
+  {
+    q: 'Do you handle the App Store and Google Play?',
+    a: 'Yes. We help you set up the developer accounts in your name, prepare the listings and submit the app. Apple and Google make the final decision, and we deal with any changes they ask for.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: 'Phones and their operating systems change every year, so an app needs regular updates. We can look after those and add new features, or hand the code over to your own team.',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <BasaltHeader slot="header" items={innerNavItems} cta={headerCta} bookingHref={bookingHref} />
+
+  <div class="bs">
+    <!-- Hero -->
+    <section class="mhero" aria-labelledby="mobile-title">
+      <div class="bs-wrap">
+        <div class="mhero__meta bs-mono">
+          <p>Mobile apps</p>
+          <p>Belfast, Northern Ireland</p>
+        </div>
+        <h1 id="mobile-title" class="mhero__title bs-display">
+          <span class="mhero__line">Apps people keep</span>
+          <span class="mhero__line">on their home screen<span class="mhero__stop">.</span></span>
+        </h1>
+        <div class="mhero__foot bs-grid">
+          <p class="mhero__lede bs-lede">
+            iOS and Android apps, from the first sketch to the app stores. Designed and built by the engineer you talk
+            to.
+          </p>
+          <div class="mhero__actions">
+            <a class="bs-btn" href={projectHref}>Start an app <span class="bs-arrow" aria-hidden="true">→</span></a>
+            <a class="bs-link" href="#work">See our apps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Two ways to build -->
+    <section class="bs-section" id="two-ways" aria-labelledby="two-ways-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="two-ways-title"
+          index="01"
+          label="Two ways to build"
+          title="Cross-platform, or fully native."
+          lede="We build both, so the advice doesn’t depend on the tool. The app decides."
+          size="feature"
+        />
+        <ul class="routes section-body">
+          {
+            routes.map((r) => (
+              <li class="route">
+                <p class="bs-mono route__label">{r.label}</p>
+                <h3 class="route__title bs-display">{r.title}</h3>
+                <p class="route__desc">{r.description}</p>
+                <ul class="route__points">
+                  {r.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 What we build -->
+    <section class="bs-section" id="what-we-build" aria-labelledby="what-we-build-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="what-we-build-title"
+          index="02"
+          label="What we build"
+          title="The whole app, not just the screens."
+          lede="What people see, what happens when the signal drops, and everything it takes to get into the stores."
+        />
+        <div class="section-body">
+          <OfferRows items={offers} />
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Proof -->
+    <WorkIndex
+      projects={projects}
+      index="03"
+      label="Examples"
+      title="Two apps of our own."
+      lede="We build our own products the way we’d build yours: offline-first, private and from one codebase."
+    />
+
+    <!-- 04 App or web app -->
+    <section class="bs-section" id="app-or-web-app" aria-labelledby="choice-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="choice-title"
+          index="04"
+          label="App or web app"
+          title="You might not need an app."
+          lede="Sometimes a web app does the job for less. This is how we’d decide."
+        />
+        <ul class="quad section-body">
+          {
+            choices.map((c, i) => (
+              <li class="quad__item">
+                <span class="bs-mono quad__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="quad__title bs-display">{c.title}</h3>
+                <p class="quad__desc">{c.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="bs-link quad-link" href="/services/web-applications#pwa">
+          See Progressive Web Apps <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 05 Process -->
+    <ColumnSteps
+      steps={steps}
+      index="05"
+      label="How we work"
+      title="On your phone early, in the stores when it’s ready."
+      lede="You try real versions of the app as we build it, so there are no surprises at launch."
+      tight
+    />
+
+    <!-- 06 FAQs -->
+    <section class="bs-section bs-section--tight" id="faq" aria-labelledby="faq-title">
+      <div class="bs-wrap">
+        <SectionHead
+          id="faq-title"
+          index="06"
+          label="Questions"
+          title="The things people ask first."
+          lede="Cost, Expo or native, getting into the stores. Anything else, just ask."
+        />
+        <div class="section-body">
+          <FaqList items={faqs} />
+        </div>
+      </div>
+    </section>
+
+    <ClosingCta bookingHref={bookingHref} index="07" projectHref={projectHref} />
+  </div>
+
+  <BasaltFooter slot="footer" links={footerLinks} services={serviceLinks} />
+</Layout>
+
+<style>
+  .section-body {
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+
+  /* Hero (type-led: the two messages are the hero) */
+  .mhero {
+    padding-top: clamp(28px, 4.5vw, 56px);
+    padding-bottom: clamp(56px, 8vw, 112px);
+  }
+
+  .mhero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+  }
+
+  .mhero__title {
+    margin-top: clamp(36px, 5vw, 72px);
+    font-size: clamp(44px, 6vw, 88px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    font-stretch: 68%;
+  }
+
+  /* Two messages, equal weight: one line each where space allows */
+  .mhero__line {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .mhero__line + .mhero__line {
+    margin-top: 0.08em;
+  }
+
+  .mhero__stop {
+    color: var(--bs-signal);
+  }
+
+  .mhero__foot {
+    margin-top: clamp(28px, 3.5vw, 48px);
+    row-gap: 28px;
+    align-items: end;
+  }
+
+  .mhero__lede,
+  .mhero__actions {
+    grid-column: 1 / -1;
+  }
+
+  .mhero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  /* Two routes, equal weight */
+  .routes {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--bs-rule);
+  }
+
+  .route {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: 28px 36px;
+    border-bottom: 1px solid var(--bs-rule);
+  }
+
+  .route__label {
+    color: var(--bs-ink);
+  }
+
+  .route__title {
+    font-size: clamp(34px, 3.6vw, 54px);
+    line-height: 0.98;
+  }
+
+  .route__desc {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 32em;
+  }
+
+  .route__points {
+    margin-top: 8px;
+    border-top: 1px solid var(--bs-rule);
+  }
+
+  .route__points li {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--bs-rule);
+    font-size: 15px;
+    color: var(--bs-ink);
+  }
+
+  /* App or web app */
+  .quad-link {
+    display: inline-block;
+    margin-top: 32px;
+  }
+
+  /* Principles */
+  .quad {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--bs-rule);
+  }
+
+  .quad__item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: 16px;
+    row-gap: 8px;
+    align-content: start;
+    padding-block: 26px 30px;
+    border-bottom: 1px solid var(--bs-rule);
+  }
+
+  .quad__num {
+    grid-row: 1 / span 2;
+    color: var(--bs-ink);
+    padding-top: 6px;
+  }
+
+  .quad__title {
+    font-size: clamp(26px, 2.2vw, 32px);
+    line-height: 1.02;
+  }
+
+  .quad__desc {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 34em;
+  }
+
+  @media (min-width: 900px) {
+    .mhero__lede {
+      grid-column: 1 / span 6;
+    }
+
+    .mhero__actions {
+      grid-column: 9 / -1;
+    }
+
+    .routes {
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(16px, 2vw, 32px);
+      border-bottom: 1px solid var(--bs-rule);
+    }
+
+    .route {
+      border-bottom: 0;
+    }
+
+    .quad {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(16px, 2vw, 32px);
+    }
+  }
+</style>

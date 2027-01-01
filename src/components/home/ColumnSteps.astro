@@ -70,31 +70,75 @@ const {
   }
 
   /* Mobile: a short column on the left that grows step by step */
+  /* The stone's top is half a hexagon: a pointed peak (the column's crown, side on).
+     The outer box paints the outline colour; ::before is the face, inset 1px;
+     ::after mirrors the peak as a 1px V one side-length further down (--side is
+     the slanted edge's length), closing a full hexagon outline. --half is half
+     the stone's width. */
   .col__stone {
+    --cap: 10px;
+    --half: 1.75rem;
+    --side: hypot(var(--half), var(--cap));
+    --hex-h: calc(var(--cap) * 2 + var(--side));
+    --hex: polygon(0 var(--cap), 50% 0, 100% var(--cap), 100% 100%, 0 100%);
+    position: relative;
     grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     width: 100%;
-    height: calc(48px + var(--i) * 16px);
+    height: calc(var(--hex-h) + 28px + var(--i) * 16px);
     align-self: start;
-    background: var(--bs-ground-surface);
-    border: 1px solid var(--bs-rule);
+    background: var(--bs-rule);
     padding: 8px;
     transform-origin: bottom;
-    clip-path: polygon(0 10px, 100% 0, 100% 100%, 0 100%);
+    clip-path: var(--hex);
   }
 
+  .col__stone::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: var(--bs-ground-surface);
+    clip-path: var(--hex);
+  }
+
+  .col__stone::after {
+    content: '';
+    position: absolute;
+    inset: var(--side) 0 auto;
+    height: calc(var(--cap) * 2 + 1px);
+    background: var(--bs-rule);
+    clip-path: polygon(
+      0 var(--cap),
+      50% calc(var(--cap) * 2),
+      100% var(--cap),
+      100% calc(var(--cap) + 1px),
+      50% calc(var(--cap) * 2 + 1px),
+      0 calc(var(--cap) + 1px)
+    );
+  }
+
+  /* The number sits at the foot of the stone */
   .col__stone .bs-mono {
+    position: relative;
+    z-index: 1;
     display: block;
-    margin-top: 8px;
     color: var(--bs-ink);
   }
 
-  .col__stone--last {
+  .col__stone--last,
+  .col__stone--last::before {
     background: var(--bs-signal);
-    border-color: var(--bs-signal);
   }
 
   .col__stone--last .bs-mono {
     color: var(--bs-signal-ink);
+  }
+
+  .col__stone--last::after {
+    background: var(--bs-signal-ink);
+    opacity: 0.35;
   }
 
   .col__title {
@@ -119,17 +163,15 @@ const {
       flex-direction: column;
       height: 100%;
       justify-content: flex-end;
+      container-type: inline-size;
     }
 
     .col__stone {
-      height: calc(120px + var(--i) * 56px);
+      --cap: 22px;
+      --half: 50cqw;
+      height: calc(var(--hex-h) + 48px + var(--i) * 56px);
       padding: 16px;
-      clip-path: polygon(0 18px, 100% 0, 100% 100%, 0 100%);
       margin-bottom: 24px;
-    }
-
-    .col__stone .bs-mono {
-      margin-top: 14px;
     }
 
     .col__title {
@@ -145,7 +187,7 @@ const {
 
   /* Column rise: stones grow from the ground in sequence */
   .col__stone {
-    transition: transform 0.9s var(--bs-ease);
+    transition: transform var(--bs-dur-rise) var(--bs-ease);
     transition-delay: calc(var(--i) * 90ms);
   }
 
