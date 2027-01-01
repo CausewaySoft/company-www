@@ -1,5 +1,6 @@
-"""Three-phone plate: receipt (left), dashboard (centre, front), products (right).
-Usage: compose.py receipt.png dashboard.png products.png out.png
+"""Three-phone plate: camera (left), dashboard (centre, front), review (right).
+Usage: compose.py camera.jpg dashboard.jpg review.jpg out.png
+Screens come from the BasketOwl repo: website/public/screens/en
 """
 import sys
 from PIL import Image, ImageDraw, ImageFilter
@@ -60,15 +61,16 @@ def place(canvas, img, x, y):
 
 
 def main():
-    receipt, dash, products, out = sys.argv[1:5]
+    camera, dash, review, out = sys.argv[1:5]
     canvas = background().convert('RGBA')
     side_w, mid_w = 545, 632
-    left = phone(receipt, side_w)
-    right = phone(products, side_w)
+    left = phone(camera, side_w)
+    right = phone(review, side_w)
     mid = phone(dash, mid_w)
+    side_x = 136  # wide enough that the paper receipt and "Check receipt" stay clear of the centre phone
     side_y = (H - left.height) // 2 + 20
-    place(canvas, left, 248, side_y)
-    place(canvas, right, W - 248 - side_w, side_y)
+    place(canvas, left, side_x, side_y)
+    place(canvas, right, W - side_x - side_w, side_y)
     place(canvas, mid, (W - mid_w) // 2, (H - mid.height) // 2)
     canvas.convert('RGB').save(out, optimize=True)
 

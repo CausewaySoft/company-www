@@ -1,9 +1,9 @@
 ---
 title: Causeway Renovations
 kind: Business website
-description: A modern website for a house renovation company, with AI-powered business interactions.
-outcome: AI agents as well as human visitors.
-tags: [Business website, Lead generation, AI-agentic]
+description: A fast, modern website for a house renovation company, with clear service pages and a quote request always within reach.
+outcome: Speed, search visibility and easy quote requests on any device.
+tags: [Business website, Lead generation, Performance]
 ownership: client
 order: 1
 deliverables:

@@ -11,7 +11,7 @@ deliverables:
     linkLabel: Visit basketowl.com
     href: https://basketowl.com
     image: ../../assets/images/portfolio/basketowl-mobile-app-uk.png
-    alt: Three iPhones showing the BasketOwl receipt, dashboard and products screens
+    alt: Three iPhones showing BasketOwl photographing a receipt, the spending dashboard and the receipt’s items checked against its total
 ---
 
 ## The brief
